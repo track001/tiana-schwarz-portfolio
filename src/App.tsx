@@ -633,7 +633,7 @@ export default function App() {
     case "about":content=<AboutPage onOpen={G}/>;break;
     default:content=<Overview onOpen={G}/>;
   }
-  return <div className="site-shell">
+  return <div className="site-shell" style={{"--art-image": "url(" + assetPath("/images/monet-artist-house.webp") + ")"} as React.CSSProperties}>
     <div className="art-background" aria-hidden="true"/>
     <a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();mainRef.current?.focus()}}>Skip to content</a>
     <aside className="sidebar">
