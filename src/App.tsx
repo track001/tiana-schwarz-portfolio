@@ -290,11 +290,11 @@ const timeline: TimelineItem[] = [
   {
     id: "brawn-2026",
     sortDate: "2026-11-07",
-    date: "Nov 6–7, 2026",
+    date: "Oct–Nov 2026; Sep–Oct 2025",
     organization: "SPRINGS CLIMBING CENTER · BATTLE OF BRAWN",
     title: "Competition Operations & Scoring Manager",
     location: "Colorado Springs, CO",
-    summary: "Managed scoring and competition operations for Battle of Brawn 2026, coordinating the technical workflows that support qualifier rankings, finals scoring, and results publication.",
+    summary: "Managed competition preparation and scoring operations for the 2025 and 2026 Battle of Brawn events, coordinating technical workflows for qualifier rankings, finals scoring, and results publication.",
     details: [
       "Coordinated qualifier data collection, entry validation, category rankings, and advancement to finals.",
       "Managed finals scoring controls, timing, projected standings, and results communication with event staff.",
@@ -632,7 +632,7 @@ type Gallery = { title: string; images: string[]; project?: Project };
 const imagePaths = (files?: string[]) => (files || []).map(file => assetPath("/images/" + file));
 const briefRoles = [
   {title:"MRT-C Mission Analyst",org:"Pacific Technologies & Solutions",dates:"Aug 2026 – Present",summary:"Mission thread and cyber terrain analysis, system dependency mapping, and operational cyber risk assessment (ORA/ADP)."},
-  {title:"Competition Operations & Scoring Manager",org:"Springs Climbing Center · Battle of Brawn",dates:"Nov 6–7, 2026",summary:"Qualifier and finals scoring, ranking validation, event timing, and results publication."},
+  {title:"Competition Operations & Scoring Manager",org:"Springs Climbing Center · Battle of Brawn",dates:"Oct–Nov 2026; Sep–Oct 2025",summary:"Pre-event scoring preparation, qualifier and finals scoring, ranking validation, event timing, and results publication."},
   {title:"Sustainment Cyber Test Engineer",org:"nLogic / KBR",dates:"Jan 2024 – Oct 2025",summary:"MILSATCOM cyber T&E, RMF and DISA STIG compliance, vulnerability assessment, and PowerShell automation."}
 ];
 
