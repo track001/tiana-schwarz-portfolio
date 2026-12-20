@@ -31,6 +31,7 @@ type Project = {
   images: string[];
   live?: string;
   github?: string;
+  planned?: boolean;
 };
 
 type Resume = {
@@ -147,6 +148,40 @@ const projects: Project[] = [
   github: "https://github.com/track001/TRON-Telemetry",
 },
 
+  {
+    number: "05",
+    category: "FULL-STACK WEB APPLICATION",
+    title: "The Ti Times",
+    subtitle: "Automated Digital Newspaper",
+    description:
+      "A personalized daily briefing for cybersecurity, space and technology, career research, climbing, and learning. Python collectors and GitHub Actions refresh public feeds twice daily. Supabase and Google OAuth support account-owned reading lists, learning progress, and optional Calendar and Tasks integrations.",
+    stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
+    images: [],
+    live: "https://track001.github.io/The-Ti-Times/",
+    github: "https://github.com/track001/The-Ti-Times",
+  },
+  {
+    number: "06",
+    category: "FULL-STACK WEB APPLICATION",
+    title: "The Solafliy Times",
+    subtitle: "Personalized Engineering & Learning Newspaper",
+    description:
+      "A companion digital newspaper focused on electrical engineering, digital signal processing, chess, speedcubing, quantitative finance, and career development. It shares an automated content pipeline and account-backed workspace with The Ti Times, and adds interactive learning tools and original browser-based games.",
+    stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
+    images: [],
+    live: "https://track001.github.io/The-Solafliy-Times/",
+    github: "https://github.com/track001/The-Solafliy-Times",
+  },
+  {
+    number: "07",
+    category: "EMBEDDED SYSTEMS / OPERATING SYSTEMS",
+    title: "XTE-Ink OS",
+    subtitle: "Custom e-reader operating system",
+    description: "",
+    stack: [],
+    images: [],
+    planned: true,
+  },
 ];
 
 
@@ -688,6 +723,21 @@ export default function App() {
           .portfolio-extra-section { max-width:100%; }
           .resume-preview iframe { max-width:100%; }
           .project-image-wrap, .project-card { min-width:0; }
+          /* Keep the header clean; retain the ambient star field. */
+          .site::before, .near-star-glow, .hero-photo-wrap::before,
+          .hero-photo-wrap::after, .space-background::before { display:none !important; }
+          .nav-links { gap: min(2vw, 24px); flex-wrap:wrap; }
+          .project-text-only { display:flex; flex-direction:column; }
+          .project-text-only .project-body { display:flex; flex:1; flex-direction:column; }
+          .project-text-only .project-meta { font-size:10px; }
+          .project-text-only .project-body p { flex:1; }
+          .project-direct-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+          .project-direct-links a { padding:9px 13px; border:1px solid var(--border); border-radius:4px; color:var(--ivory); text-decoration:none; font-size:12px; }
+          .project-direct-links a:hover, .project-direct-links a:focus-visible { border-color:var(--red-bright); color:var(--white); }
+          .project-direct-links a:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+          .project-planned { min-height:155px; border-style:dashed; }
+          .project-planned .project-body { justify-content:center; }
+          .project-planned:hover { transform:none; }
           @media(max-width:800px){
             .extra-card h3 { font-size:clamp(19px,4vw,23px) !important; }
             .extra-card p, .extra-card li { font-size:14px; }
@@ -766,23 +816,16 @@ export default function App() {
           <div className="nav-contact">
             <a href="mailto:schwarztiana@gmail.com">schwarztiana@gmail.com</a>
 
-            <span>|</span>
-
             <a href="tel:+17207175523">(720) 717-5523</a>
           </div>
         </div>
 
         <nav className="nav-links">
           <a href="#work">Projects</a>
-          <span>|</span>
           <a href="#resumes">Résumés</a>
-          <span>|</span>
           <a href="#experience">Experience</a>
-          <span>|</span>
           <a href="#recognition">Recognition</a>
-          <span>|</span>
           <a href="#community">Community</a>
-          <span>|</span>
           <a href="#about">About</a>
         </nav>
       </header>
@@ -854,30 +897,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Crescent sits just outside the portrait rim, like a cradle. */}
-          <style>{`
-            .hero-photo-wrap { isolation: isolate; overflow: visible; }
-            .hero-photo-wrap::after {
-              content: "";
-              position: absolute;
-              width: 264px;
-              height: 264px;
-              top: -13px;
-              left: 50%;
-              transform: translateX(-50%) rotate(-12deg);
-              border-radius: 50%;
-              box-shadow: 23px 8px 0 -7px rgba(223, 163, 108, 0.70),
-                          29px 10px 25px -14px rgba(223, 101, 78, 0.28);
-              pointer-events: none;
-              z-index: 0;
-            }
-            .hero-photo-wrap .hero-photo { position: relative; z-index: 1; }
-            .hero-photo-wrap .hero-status { position: relative; z-index: 1; }
-            .space-background::before { display: none; }
-            @media (max-width: 700px) {
-              .hero-photo-wrap::after { width: 196px; height: 196px; top: -9px; box-shadow: 17px 6px 0 -5px rgba(223,163,108,.70), 22px 8px 19px -12px rgba(223,101,78,.28); }
-            }
-          `}</style>
           <div className="hero-photo-wrap">
             <img
               className="hero-photo"
@@ -915,8 +934,8 @@ export default function App() {
 
           <div className="project-grid">
             {projects.map((project) => (
-              <article className="project-card" key={project.title}>
-                <ProjectCarousel project={project} />
+              <article className={`project-card${project.planned ? " project-planned" : ""}${project.images.length === 0 ? " project-text-only" : ""}`} key={project.title}>
+                {project.images.length > 0 && <ProjectCarousel project={project} />}
 
                 <div className="project-body">
                   <div className="project-meta">
@@ -924,22 +943,28 @@ export default function App() {
                       {project.number} / {project.category}
                     </span>
 
-                    <span>FEATURED</span>
+                    {project.planned && <span>PLANNED</span>}
                   </div>
 
                   <h2>{project.title}</h2>
                   <h3>{project.subtitle}</h3>
 
 
-<p>{project.description}</p>
+                  {project.description && <p>{project.description}</p>}
 
-
-<div className="tags">
-
-                    {project.stack.map((tech) => (
-                      <span key={tech}>{tech}</span>
-                    ))}
-                  </div>
+                  {project.stack.length > 0 && (
+                    <div className="tags">
+                      {project.stack.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  )}
+                  {project.images.length === 0 && (project.live || project.github) && (
+                    <div className="project-direct-links">
+                      {project.live && <a href={project.live} target="_blank" rel="noreferrer">View live ↗</a>}
+                      {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
