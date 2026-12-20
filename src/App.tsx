@@ -1,25 +1,8 @@
-import { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./styles.css";
 
-/* =========================================================
-   ASSET PATH
-
-   CODE SANDBOX:
-   const BASE_URL = "";
-
-   GITHUB PAGES:
-   const BASE_URL = "/tiana-schwarz-portfolio";
-
-   Uncomment ONLY the environment you are currently using.
-========================================================= */
-
-// CodeSandbox
-// const BASE_URL = "";
-
-// GitHub Pages
 const BASE_URL = "/tiana-schwarz-portfolio";
-
-const assetPath = (path: string) => `${BASE_URL}${path}`;
+const assetPath = (path: string) => BASE_URL + path;
 
 type Project = {
   number: string;
@@ -214,94 +197,6 @@ const projects: Project[] = [
   },
 ];
 
-
-/* =========================================================
-   PROJECT CAROUSEL
-========================================================= */
-
-function ProjectCarousel({ project }: { project: Project }) {
-  const [currentImage, setCurrentImage] = useState(0);
-
-  const previousImage = () => {
-    setCurrentImage((current) =>
-      current === 0 ? project.images.length - 1 : current - 1
-    );
-  };
-
-  const nextImage = () => {
-    setCurrentImage((current) =>
-      current === project.images.length - 1 ? 0 : current + 1
-    );
-  };
-
-  return (
-    <div className={`project-image-wrap${project.screenshot ? " project-screenshot" : ""}`}>
-      <img
-        src={project.images[currentImage]}
-        alt={`${project.title} preview ${currentImage + 1}`}
-        className="project-image"
-      />
-
-      {project.images.length > 1 && (
-        <>
-          <button
-            className="carousel-arrow carousel-arrow-left"
-            type="button"
-            onClick={previousImage}
-            aria-label={`Previous ${project.title} preview`}
-          >
-            ‹
-          </button>
-
-          <button
-            className="carousel-arrow carousel-arrow-right"
-            type="button"
-            onClick={nextImage}
-            aria-label={`Next ${project.title} preview`}
-          >
-            ›
-          </button>
-
-          <div className="carousel-dots">
-            {project.images.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                className={`carousel-dot ${
-                  index === currentImage ? "active" : ""
-                }`}
-                onClick={() => setCurrentImage(index)}
-                aria-label={`View ${project.title} preview ${index + 1}`}
-              />
-            ))}
-          </div>
-
-          <div className="carousel-count">
-            {currentImage + 1} / {project.images.length}
-          </div>
-        </>
-      )}
-
-      {!project.screenshot && <div className="project-overlay">
-        {project.live && (
-          <a href={project.live} target="_blank" rel="noreferrer">
-            View live ↗
-          </a>
-        )}
-
-        {project.github && (
-          <a href={project.github} target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
-        )}
-      </div>}
-    </div>
-  );
-}
-
-/* =========================================================
-   RESUMES
-========================================================= */
 
 const resumes: Resume[] = [
   {
@@ -502,14 +397,6 @@ const recentOnly = <T extends { sortDate?: string }>(items: T[], timeframe: Time
 const newestFirst = <T extends { sortDate?: string }>(items: T[]): T[] =>
   [...items].sort((a, b) => dateValue(b.sortDate) - dateValue(a.sortDate));
 
-function TimeframeButtons({ value, onChange }: { value: Timeframe; onChange: (value: Timeframe) => void }) {
-  return <div className="recognition-filters" aria-label="Filter by time period">
-    {(["All Time", "Last 12 Months"] as Timeframe[]).map(item =>
-      <button key={item} type="button" className={value === item ? "selected" : ""} aria-pressed={value === item} onClick={() => onChange(item)}>{item}</button>
-    )}
-  </div>;
-}
-
 const partnerLogos = [
   { name: "The Denver Post", file: "denverpost.png", context: "State track championship coverage", url: "https://www.denverpost.com/2015/05/16/colorado-3a-girls-track-and-field-state-meet-results-2015/" },
   { name: "USA Climbing", file: "usaclimbing-logo.png", context: "Collegiate national championships, coaching & routesetting", url: "https://usaclimbing.org/news/2024-collegiate-national-championships-conclude-in-arizona/" },
@@ -521,133 +408,6 @@ const partnerLogos = [
   { name: "The Impact Driver Podcast", file: "impactdriver.png", context: "Invited guest · Routesetting podcast · Episode pending" },
   { name: "Colorado Space Grant Consortium (COSGC)", file: "csgc.jpeg", context: "Scholarship recipient · A.R.E.S. research presenter", url: "https://scribe.uccs.edu/uccs-ares-project-wins-prize-from-colorado-space-grant-consortium/" },
 ];
-
-function MiniPhotoSlides({ images, label }: { images?: string[]; label: string }) {
-  const [index, setIndex] = useState(0);
-  if (!images?.length) return null;
-  return (
-    <div className="mini-photo-slides" aria-label={`${label} photo gallery`}>
-      <img src={assetPath(`/images/${images[index % images.length]}`)} alt={`${label}, photo ${index % images.length + 1} of ${images.length}`} loading="lazy" />
-      {images.length > 1 && <div className="mini-photo-controls">
-        <button type="button" onClick={() => setIndex(i => (i - 1 + images.length) % images.length)} aria-label={`Previous ${label} photo`}>‹</button>
-        <span>{index % images.length + 1} / {images.length}</span>
-        <button type="button" onClick={() => setIndex(i => (i + 1) % images.length)} aria-label={`Next ${label} photo`}>›</button>
-      </div>}
-    </div>
-  );
-}
-
-function PortfolioAdditions() {
-  const [category, setCategory] = useState<"All" | RecognitionCategory>("All");
-  const [certTime, setCertTime] = useState<Timeframe>("All Time");
-  const [recognitionTime, setRecognitionTime] = useState<Timeframe>("All Time");
-  const [communityTime, setCommunityTime] = useState<Timeframe>("All Time");
-  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
-  const toggleSection = (name: string) => setExpandedSections(current => ({ ...current, [name]: !current[name] }));
-  const previewCount = 4;
-  const categories: Array<"All" | RecognitionCategory> = ["All", "Writing & Media", "Academic Honors", "Climbing & Athletics"];
-  const visibleCredentials = [...recentOnly(credentials, certTime)].sort((a, b) => { const order = ["CompTIA Security+ (SY0-601)", "CPR / AED / First Aid", "Level 1 Routesetter", "Para Routesetting", "Level 2 Youth Coach"]; const ai = order.indexOf(a.title); const bi = order.indexOf(b.title); return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi); });
-  const datedRecognition = newestFirst(recentOnly(recognition.filter(item => category === "All" || item.category === category), recognitionTime));
-  // The unfiltered landing view intentionally mixes writing, academic honors,
-  // and climbing achievements instead of showing only the most recent dates.
-  const featuredRecognitionTitles = [
-    "Alumni Spotlight: Class of 2018",
-    "2022–2023 Colorado Space Grant Consortium Institutional Scholarship",
-    "Between Chalk and Code: Lessons from Climbing and Cyber",
-    "2024 Collegiate National Championships · May 28, 2024",
-  ];
-  const visibleRecognition = category === "All" && recognitionTime === "All Time"
-    ? [
-        ...featuredRecognitionTitles.flatMap(title => datedRecognition.filter(item => item.title === title)),
-        ...datedRecognition.filter(item => !featuredRecognitionTitles.includes(item.title)),
-      ]
-    : datedRecognition;
-  const communitySorted = newestFirst(recentOnly(communityItems, communityTime));
-  const womensNightTitles = ["Women's Climb Night · Fall Edition", "Women's Climb Night · Galentine's Edition"];
-  const visibleCommunity = [
-    ...womensNightTitles.flatMap(title => communitySorted.filter(item => item.title === title)),
-    ...communitySorted.filter(item => !womensNightTitles.includes(item.title)),
-  ];
-
-  return <>
-    <section className="portfolio-extra-section" id="certifications" style={{ overflowAnchor: "none" }}>
-      <div className="section-label">CERTIFICATIONS & CREDENTIALS</div>
-      <h2>Training, credentials & continued learning.</h2>
-      <p className="extra-intro">Cybersecurity, competition routesetting, adaptive climbing, and professional development.</p>
-      <TimeframeButtons value={certTime} onChange={setCertTime} />
-      <div className="extra-grid">
-        {(expandedSections.certifications ? visibleCredentials : visibleCredentials.slice(0, previewCount)).map(item => <article className="extra-card" key={item.title}>
-          <span className="extra-kicker">{item.issuer} · {item.date}</span>
-          <h3>{item.title}</h3><p>{item.detail}</p>
-          <MiniPhotoSlides images={item.images} label={item.title} />
-          {item.validity && <span className="extra-footnote">{item.validity}</span>}
-        </article>)}
-      </div>
-      {visibleCredentials.length > previewCount && (
-        <button className="section-expand-button" type="button"
-          aria-expanded={Boolean(expandedSections.certifications)}
-          onClick={() => toggleSection("certifications")}>
-          {expandedSections.certifications ? "Show fewer" : `Show all ${visibleCredentials.length} entries`}
-          <span aria-hidden="true">{expandedSections.certifications ? " ↑" : " ↓"}</span>
-        </button>
-      )}
-      {visibleCredentials.length === 0 && <p className="extra-intro">No dated credentials in this timeframe.</p>}
-    </section>
-    <section className="portfolio-extra-section" id="recognition" style={{ overflowAnchor: "none" }}>
-      <div className="section-label">PUBLICATIONS & RECOGNITION</div>
-      <h2>Writing, research & milestones.</h2>
-      <p className="extra-intro">Published writing, media features, academic honors, and competition results.</p>
-      <div className="recognition-filters" aria-label="Filter by category">
-        {categories.map(item => <button key={item} type="button" className={category === item ? "selected" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
-      </div>
-      <TimeframeButtons value={recognitionTime} onChange={setRecognitionTime} />
-      <div className="extra-grid">
-        {(expandedSections.recognition ? visibleRecognition : visibleRecognition.slice(0, previewCount)).map(item => <article className="extra-card" key={item.title}>
-          <span className="extra-kicker">{item.category} · {item.source}</span>
-          <h3>{item.title}</h3><p>{item.description}</p>
-          <MiniPhotoSlides images={item.images} label={item.title} />
-          {item.url && <a className="extra-link" href={item.url} target="_blank" rel="noopener noreferrer">Read source ↗</a>}
-        </article>)}
-      </div>
-      {visibleRecognition.length > previewCount && (
-        <button className="section-expand-button" type="button"
-          aria-expanded={Boolean(expandedSections.recognition)}
-          onClick={() => toggleSection("recognition")}>
-          {expandedSections.recognition ? "Show fewer" : `Show all ${visibleRecognition.length} entries`}
-          <span aria-hidden="true">{expandedSections.recognition ? " ↑" : " ↓"}</span>
-        </button>
-      )}
-      {visibleRecognition.length === 0 && <p className="extra-intro">No dated recognition in this timeframe. Undated features remain under All Time.</p>}
-    </section>
-    <section className="portfolio-extra-section" id="community" style={{ overflowAnchor: "none" }}>
-      <div className="section-label">COMMUNITY INVOLVEMENT</div>
-      <h2>Service, access & community.</h2>
-      <p className="extra-intro">Supporting local food access, STEM education, healthcare access, and inclusive recreation.</p>
-      <TimeframeButtons value={communityTime} onChange={setCommunityTime} />
-      <div className="extra-grid">
-        {(expandedSections.community ? visibleCommunity : visibleCommunity.slice(0, previewCount)).map(item => <article className="extra-card" key={item.title}>
-          <span className="extra-kicker">{item.category} · {item.dateLabel}</span>
-          <h3>{item.title}</h3>
-          {item.organization && <p className="extra-org">{item.organization}</p>}
-          <p>{item.description}</p>
-
-          <MiniPhotoSlides images={item.images} label={item.title} />
-          {item.links?.map(link => <a key={link.url} className="extra-link" href={link.url} target="_blank" rel="noopener noreferrer" style={{display:"block",marginTop:8}}>{link.label}</a>)}
-          {item.url && <a className="extra-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.linkLabel || "Learn more ↗"}</a>}
-        </article>)}
-      </div>
-      {visibleCommunity.length > previewCount && (
-        <button className="section-expand-button" type="button"
-          aria-expanded={Boolean(expandedSections.community)}
-          onClick={() => toggleSection("community")}>
-          {expandedSections.community ? "Show fewer" : `Show all ${visibleCommunity.length} entries`}
-          <span aria-hidden="true">{expandedSections.community ? " ↑" : " ↓"}</span>
-        </button>
-      )}
-      {visibleCommunity.length === 0 && <p className="extra-intro">No dated community activities in this timeframe.</p>}
-    </section>
-  </>;
-}
 
 type CompetitionResult = { date: string; name: string; location: string; qualifiers: string; finals: string; note?: string; url?: string };
 const climbingCompetitions: CompetitionResult[] = [
@@ -683,660 +443,207 @@ const competitionDateOrder = (date: string): number => {
 };
 const competitionsNewestFirst = [...climbingCompetitions].sort((a, b) => competitionDateOrder(b.date) - competitionDateOrder(a.date));
 
-export default function App() {
-  const [openTimelineItem, setOpenTimelineItem] = useState<string | null>(null);
-  const [showFullTimeline, setShowFullTimeline] = useState(false);
-  const [showAllOrganizations, setShowAllOrganizations] = useState(false);
 
-  const toggleTimelineItem = (id: string) => {
-    setOpenTimelineItem((current) => (current === id ? null : id));
-  };
 
-  return (
-    <div className="site">
+type Page = "overview" | "projects" | "experience" | "resumes" | "credentials" | "recognition" | "community" | "climbing" | "about";
+const navigation: {id: Page; label: string; icon: string}[] = [
+  {id:"overview",label:"Overview",icon:"✦"},
+  {id:"projects",label:"Projects",icon:"◇"},
+  {id:"experience",label:"Experience",icon:"◫"},
+  {id:"resumes",label:"Résumés",icon:"▤"},
+  {id:"credentials",label:"Credentials",icon:"⊙"},
+  {id:"recognition",label:"Recognition",icon:"✧"},
+  {id:"community",label:"Community",icon:"◎"},
+  {id:"climbing",label:"Climbing",icon:"△"},
+  {id:"about",label:"About",icon:"○"}
+];
+const aliases: Record<string, Page> = {top:"overview",work:"projects",certifications:"credentials",associations:"community","featured-organizations":"recognition","climbing-competitions":"climbing"};
+function getPage(): Page {
+  const slug = window.location.hash.slice(1).toLowerCase();
+  return aliases[slug] || navigation.find(n => n.id === slug)?.id || "overview";
+}
 
-        <style>{`
+type Gallery = { title: string; images: string[]; project?: Project };
+const imagePaths = (files?: string[]) => (files || []).map(file => assetPath("/images/" + file));
+const briefRoles = [
+  {title:"MRT-C Mission Analyst",org:"Pacific Technologies & Solutions",dates:"Aug 2026 – Present",summary:"Cyber mission assurance, operational risk analysis, and mission dependencies."},
+  {title:"Sustainment Cyber Test Engineer",org:"nLogic / KBR",dates:"Prior role",summary:"Cybersecurity test and evaluation, systems verification, and technical documentation."}
+];
 
-          .mini-photo-slides{margin:18px auto 12px;width:min(100%,520px);max-width:100%;overflow:hidden;border-radius:7px;border:1px solid rgba(240,158,109,.22);background:#161313}
-          .mini-photo-slides img{display:block;width:100%;height:clamp(220px,30vw,340px);object-fit:contain;object-position:center;background:#171414}
-          .mini-photo-controls{display:flex;justify-content:center;align-items:center;gap:18px;padding:8px;color:#eadbd0;font-size:12px}
-          .mini-photo-controls button{cursor:pointer;border:1px solid rgba(240,158,109,.5);border-radius:5px;background:rgba(56,35,29,.8);color:#ffe1c8;font-size:24px;width:36px;height:30px;line-height:22px}
-          .mini-photo-controls button:hover{background:rgba(134,70,46,.75)}
-          .competition-disclosure{margin:24px 0 36px;border:1px solid rgba(240,158,109,.3);border-radius:8px;background:rgba(22,16,16,.8);overflow:hidden}
-          .competition-disclosure summary{padding:19px 22px;cursor:pointer;font-weight:650;color:#f0c7a9}
-          .competition-disclosure summary:hover{background:rgba(240,158,109,.08)}
-          .competition-table-wrap{overflow-x:auto}
-          .competition-table{width:100%;border-collapse:collapse;min-width:710px;font-size:13px}
-          .competition-table th,.competition-table td{padding:12px 14px;border-top:1px solid rgba(240,158,109,.17);text-align:left;vertical-align:top}
-          .competition-table th{color:#f2c5a2;background:rgba(240,158,109,.06);font-size:12px}
-          .competition-table td{color:#ded2ca}
-          .competition-table td strong{display:block;color:#f3e8e0;font-weight:600}
-          .competition-missing{background:#ffe173;color:#382900;border-radius:3px;padding:2px 5px;font-weight:700;display:inline-block}
-          .competition-table td small{display:block;margin-top:5px;color:#ad9c92;line-height:1.5}
-          .competition-table td a{display:inline-block;margin-top:5px;color:#eeb285}
-          .section-expand-button{display:block;width:fit-content;max-width:100%;margin:25px auto 4px;padding:13px 22px;border:1px solid var(--red-bright,#e97759);border-radius:30px;background:rgba(40,25,23,.75);color:var(--ivory,#f3e9e1);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
-          .section-expand-button:hover{background:rgba(100,44,34,.55)}
-          .section-expand-button:focus-visible{outline:2px solid var(--amber,#e7b17a);outline-offset:3px}
-          .organization-logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 45px}
-          .organization-logo-card{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:20px 12px;border:1px solid var(--border,#40302c);background:rgba(27,21,20,.65);border-radius:6px}
-          .organization-logo-link{text-decoration:none;cursor:pointer;transition:transform .2s ease,border-color .2s ease}
-          .organization-logo-link:hover{transform:translateY(-3px);border-color:var(--red-bright,#e97759)}
-          .organization-logo-link:focus-visible{outline:2px solid var(--amber,#e7b17a);outline-offset:3px}
-          .organization-link-hint{margin-top:auto;color:var(--red-bright,#e97759)!important;font-weight:600}
-          .organization-logo-card img{display:block;width:100%;height:85px;object-fit:contain;background:#fff;border-radius:3px;padding:10px;box-sizing:border-box}
-          .organization-logo-card strong{color:var(--ivory,#eee0d8);font-size:13px;line-height:1.4}
-          .organization-logo-card span{color:var(--muted,#b0a7a0);font-size:11px;line-height:1.5}
-          .portfolio-extra-section{overflow-anchor:none}
-          @media(max-width:900px){.organization-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-          @media(max-width:600px){.organization-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.organization-logo-card{padding:12px 8px}.organization-logo-card img{height:68px;padding:6px}.recognition-filters button{font-size:12px;min-height:40px}.extra-grid{grid-template-columns:minmax(0,1fr)!important}.portfolio-extra-section h2{overflow-wrap:break-word}}
-          .associations-list { display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 40px; }
-          .association-pill { display:inline-block;padding:10px 14px;border:1px solid var(--border, #40302c);border-radius:999px;color:var(--ivory,#eee0d8);font-size:13px;line-height:1.5;background:rgba(36,25,23,.65); }
-          @media(max-width:800px){
-            .nav { flex-wrap:wrap !important; gap:12px !important; }
-            .nav-identity { min-width:0 !important; }
-            .nav-contact { flex-wrap:wrap !important; gap:5px !important; overflow-wrap:anywhere; }
-            .nav-links { width:100% !important;display:flex !important;flex-wrap:wrap !important;justify-content:flex-start !important;gap:10px !important; }
-            .nav-links a { font-size:12px !important;white-space:nowrap; }
-            .hero { grid-template-columns:1fr !important; }
-            .hero-copy, .hero-photo-wrap { min-width:0 !important; }
-            .project-grid,.resume-preview,.extra-grid { grid-template-columns:1fr !important; }
-            .portfolio-extra-section { width:calc(100% - 32px) !important; }
-            .extra-card { min-width:0 !important;overflow-wrap:anywhere; }
-            .extra-card h3 { font-size:clamp(19px,4vw,23px) !important; line-height:1.25; }
-            .recognition-filters { gap:8px !important; }
-            .recognition-filters button { white-space:normal !important; }
-            .timeline-item { min-width:0 !important;overflow-wrap:anywhere; }
-          }
-          /* Restore compact typography without altering the established desktop design. */
-          .extra-card h3 { font-size:clamp(20px,2vw,24px); line-height:1.25; }
-          .extra-card p, .extra-card li { font-size:14px; line-height:1.65; }
-          .portfolio-extra-section { max-width:100%; }
-          .resume-preview iframe { max-width:100%; }
-          .project-image-wrap, .project-card { min-width:0; }
-          .project-screenshot.project-image-wrap { height:auto; aspect-ratio:16 / 10; background:#0d0b0a; }
-          .project-screenshot .project-image { object-fit:contain; filter:none; }
-          .project-card:hover .project-screenshot .project-image { transform:none; filter:none; }
-          .project-screenshot .carousel-arrow { opacity:1; }
-          .project-image-wrap:focus-within .carousel-arrow { opacity:1; }
-          .project-screenshot .carousel-arrow:focus-visible, .project-screenshot .carousel-dot:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
-          .project-text-only { display:flex; flex-direction:column; }
-          .project-text-only .project-body { display:flex; flex:1; flex-direction:column; }
-          .project-text-only .project-meta { font-size:10px; }
-          .project-text-only .project-body p { flex:1; }
-          .project-direct-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
-          .project-direct-links a { padding:9px 13px; border:1px solid var(--border); border-radius:4px; color:var(--ivory); text-decoration:none; font-size:12px; }
-          .project-direct-links a:hover, .project-direct-links a:focus-visible { border-color:var(--red-bright); color:var(--white); }
-          .project-direct-links a:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
-          .project-planned { min-height:155px; border-style:dashed; }
-          .project-planned .project-body { justify-content:center; }
-          .project-planned:hover { transform:none; }
-          @media(max-width:800px){
-            .extra-card h3 { font-size:clamp(19px,4vw,23px) !important; }
-            .extra-card p, .extra-card li { font-size:14px; }
-            .mini-photo-slides img { height:clamp(180px,48vw,300px); }
-            .competition-table-wrap { -webkit-overflow-scrolling:touch; }
-          }
-          @media(max-width:480px){
-            .nav { padding-left:16px !important;padding-right:16px !important; }
-            .nav-contact { font-size:11px !important; }
-            .hero h1 { font-size:clamp(34px,9vw,48px) !important; }
-            .extra-card { padding:20px !important; }
-            .association-pill { font-size:12px; }
-          }
-        `}</style>
-      {/* =====================================================
-          AMBIENT BACKGROUND
-      ===================================================== */}
-
-      <div className="space-background" aria-hidden="true">
-        <div className="near-star-glow" />
-
-        <span className="star star-1">✦</span>
-        <span className="star star-2">•</span>
-        <span className="star star-3">✦</span>
-        <span className="star star-4">•</span>
-        <span className="star star-5">✧</span>
-        <span className="star star-6">•</span>
-        <span className="star star-7">✦</span>
-        <span className="star star-8">•</span>
-        <span className="star star-9">✧</span>
-        <span className="star star-10">•</span>
-        <span className="star star-11">✦</span>
-        <span className="star star-12">•</span>
-        <span className="star star-13">✧</span>
-        <span className="star star-14">•</span>
-        <span className="star star-15">✦</span>
-        <span className="star star-16">•</span>
-        <span className="star star-17">•</span>
-        <span className="star star-18">·</span>
-        <span className="star star-19">✦</span>
-        <span className="star star-20">•</span>
-        <span className="star star-21">·</span>
-        <span className="star star-22">✧</span>
-        <span className="star star-23">•</span>
-        <span className="star star-24">·</span>
-        <span className="star star-25">✦</span>
-        <span className="star star-26">•</span>
-        <span className="star star-27">·</span>
-        <span className="star star-28">✧</span>
-        <span className="star star-29">•</span>
-        <span className="star star-30">·</span>
-        <span className="star star-31">✦</span>
-        <span className="star star-32">•</span>
-        <span className="star star-33">·</span>
-        <span className="star star-34">✧</span>
-        <span className="star star-35">•</span>
-        <span className="star star-36">·</span>
-
-        <div className="satellite satellite-1">
-          <span className="satellite-panel" />
-          <span className="satellite-body">◇</span>
-          <span className="satellite-panel" />
+function ExternalLink({href, children, className = ""}: {href: string; children: React.ReactNode; className?: string}) {
+  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<span className="external" aria-hidden="true"> ↗</span></a>;
+}
+function PageHeading({title,detail}: {title:string;detail?:string}) {
+  return <header className="page-heading"><h1>{title}</h1>{detail && <p>{detail}</p>}</header>;
+}
+function SectionTitle({title,link,href}: {title:string;link?:string;href?:string}) {
+  return <div className="section-heading"><h2>{title}</h2>{link && href && <a href={href}>{link} <span aria-hidden="true">→</span></a>}</div>;
+}
+function Tags({items}: {items:string[]}) {
+  return <div className="tags">{items.map(item=><span key={item}>{item}</span>)}</div>;
+}
+function ContactLinks() {
+  return <div className="contact-links">
+    <ExternalLink href="https://www.linkedin.com/in/tschwarz001/">LinkedIn</ExternalLink>
+    <ExternalLink href="https://github.com/track001">GitHub</ExternalLink>
+    <a href="mailto:schwarztiana@gmail.com" aria-label="Email Tiana at schwarztiana@gmail.com">Email</a>
+    <a href="tel:+17207175523" aria-label="Call Tiana at (720) 717-5523">Phone</a>
+  </div>;
+}
+function PhotoButton({title,images,onOpen}: {title:string;images?:string[];onOpen:(g:Gallery)=>void}) {
+  if(!images?.length) return null;
+  return <button className="text-button photo-button" type="button" onClick={()=>onOpen({title,images:imagePaths(images)})}>View photos ({images.length}) <span aria-hidden="true">↗</span></button>;
+}
+function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
+  const ref=useRef<HTMLDialogElement>(null);
+  const [index,setIndex]=useState(0);
+  useEffect(()=>{
+    const dialog=ref.current;
+    const previous=document.activeElement as HTMLElement | null;
+    if(dialog && !dialog.open) dialog.showModal();
+    return ()=>{if(dialog?.open)dialog.close(); previous?.focus({preventScroll:true});};
+  },[]);
+  const count=gallery.images.length;
+  const step=(delta:number)=>setIndex(i=>(i+delta+count)%count);
+  const p=gallery.project;
+  return <dialog ref={ref} className="gallery-dialog" aria-labelledby="gallery-title" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}} onKeyDown={e=>{if(count>1 && e.key==="ArrowLeft"){e.preventDefault();step(-1)} if(count>1 && e.key==="ArrowRight"){e.preventDefault();step(1)}}}>
+    <div className="dialog-inner">
+      <header className="dialog-heading"><div><div className="eyebrow">{p ? p.category : "Photo gallery"}</div><h2 id="gallery-title">{gallery.title}</h2>{p && <p>{p.subtitle}</p>}</div><button className="close-button" type="button" aria-label="Close details" onClick={onClose}>×</button></header>
+      {p && <div className="dialog-details">{p.description && <p>{p.description}</p>}{p.planned && <p>Planned project.</p>}{p.stack.length>0 && <Tags items={p.stack}/>}<div className="actions">{p.live && <ExternalLink className="button primary" href={p.live}>Open project</ExternalLink>}{p.github && <ExternalLink className="button" href={p.github}>Source code</ExternalLink>}</div></div>}
+      {count>0 && <div className="gallery">
+        <div className="gallery-image"><img src={gallery.images[index]} alt={gallery.title+" preview "+(index+1)+" of "+count}/></div>
+        <div className="gallery-controls">
+          {count>1 && <button type="button" className="button arrow" onClick={()=>step(-1)} aria-label="Previous image">‹</button>}
+          <span aria-live="polite"> {index+1} / {count} </span>
+          {count>1 && <button type="button" className="button arrow" onClick={()=>step(1)} aria-label="Next image">›</button>}
+          <ExternalLink className="text-button full-image" href={gallery.images[index]}>Full image</ExternalLink>
         </div>
-      </div>
-
-      {/* =====================================================
-          NAVIGATION
-      ===================================================== */}
-
-      <header className="nav">
-        <div className="nav-identity">
-          <a className="brand" href="#top">
-            Tiana Schwarz
-          </a>
-
-          <div className="nav-contact">
-            <a href="mailto:schwarztiana@gmail.com">schwarztiana@gmail.com</a>
-
-            <span>|</span>
-
-            <a href="tel:+17207175523">(720) 717-5523</a>
-          </div>
-        </div>
-
-        <nav className="nav-links">
-          <a href="#work">Projects</a>
-          <span>|</span>
-          <a href="#resumes">Résumés</a>
-          <span>|</span>
-          <a href="#experience">Experience</a>
-          <span>|</span>
-          <a href="#recognition">Recognition</a>
-          <span>|</span>
-          <a href="#community">Community</a>
-          <span>|</span>
-          <a href="#about">About</a>
-        </nav>
-      </header>
-
-      <div className="security-banner">
-        <span>COMPTIA SECURITY+</span>
-        <span>Active TS/SCI Clearance</span>
-        <a href="#certifications">View credentials ↗</a>
-      </div>
-
-      <main>
-        {/* =====================================================
-            HERO
-        ===================================================== */}
-
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <div className="eyebrow">COMPUTER SCIENCE • CYBER • CLIMBING</div>
-
-            <h1>
-              Tiana Schwarz
-              <br />
-              <span>Colorado Springs, CO</span>
-            </h1>
-
-            <p className="hero-description">
-              Computer science graduate working in cyber mission analysis with a
-              background in cybersecurity test and evaluation, software,
-              automation, and a love for technical documentation.
-            </p>
-
-            <p className="hero-description secondary">
-              Outside of my 9-5 - I routeset, coach climbers, and build systems
-              for the people and communities I care about.
-            </p>
-
-            <blockquote
-              style={{
-                margin: "22px 0 26px",
-                padding: "4px 0",
-                color: "#e8ddd5",
-              }}
-            >
-              <p style={{ fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: "clamp(16px, 1.7vw, 20px)", margin: "0 0 8px" }}>
-                “Further up and further in!”
-              </p>
-              <cite style={{ fontSize: "12px", fontStyle: "normal", letterSpacing: "0.06em", color: "#c5b4aa" }}>
-                C. S. Lewis, <em>The Last Battle</em>
-              </cite>
-            </blockquote>
-
-            <div className="hero-links">
-              <a
-                href="https://github.com/track001"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub ↗
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/tschwarz001/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
-          </div>
-
-          {/* Crescent sits just outside the portrait rim, like a cradle. */}
-          <style>{`
-            .hero-photo-wrap { isolation: isolate; overflow: visible; }
-            .hero-photo-wrap::after {
-              content: "";
-              position: absolute;
-              width: 264px;
-              height: 264px;
-              top: -13px;
-              left: 50%;
-              transform: translateX(-50%) rotate(-12deg);
-              border-radius: 50%;
-              box-shadow: 23px 8px 0 -7px rgba(223, 163, 108, 0.70),
-                          29px 10px 25px -14px rgba(223, 101, 78, 0.28);
-              pointer-events: none;
-              z-index: 0;
-            }
-            .hero-photo-wrap .hero-photo { position: relative; z-index: 1; }
-            .hero-photo-wrap .hero-status { position: relative; z-index: 1; }
-            .space-background::before { display: none; }
-            @media (max-width: 700px) {
-              .hero-photo-wrap::after { width: 196px; height: 196px; top: -9px; box-shadow: 17px 6px 0 -5px rgba(223,163,108,.70), 22px 8px 19px -12px rgba(223,101,78,.28); }
-            }
-          `}</style>
-          <div className="hero-photo-wrap">
-            <img
-              className="hero-photo"
-              src={assetPath("/images/ti-portrait.webp")}
-              alt="Tiana Schwarz"
-            />
-
-            <div className="hero-status">
-              <span className="status-dot" />
-              Colorado Springs, CO
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================
-            PROJECTS
-        ===================================================== */}
-
-        <section className="work-section" id="work">
-          <div className="section-heading">
-            <div>
-              <div className="section-label">PROJECTS</div>
-
-              <p>
-                A mix of software, research, competition systems, archives, and
-                smaller projects I've worked on.
-              </p>
-            </div>
-
-            <span>
-              {projects.length.toString().padStart(2, "0")} PROJECT
-              {projects.length !== 1 ? "S" : ""}
-            </span>
-          </div>
-
-          <div className="project-grid">
-            {projects.map((project) => (
-              <article className={`project-card${project.planned ? " project-planned" : ""}${project.images.length === 0 ? " project-text-only" : ""}`} key={project.title}>
-                {project.images.length > 0 && <ProjectCarousel project={project} />}
-
-                <div className="project-body">
-                  <div className="project-meta">
-                    <span>
-                      {project.number} / {project.category}
-                    </span>
-
-                    {project.planned && <span>PLANNED</span>}
-                  </div>
-
-                  <h2>{project.title}</h2>
-                  <h3>{project.subtitle}</h3>
-
-
-                  {project.description && <p>{project.description}</p>}
-
-                  {project.stack.length > 0 && (
-                    <div className="tags">
-                      {project.stack.map((tech) => (
-                        <span key={tech}>{tech}</span>
-                      ))}
-                    </div>
-                  )}
-                  {(project.screenshot || project.images.length === 0) && (project.live || project.github) && (
-                    <div className="project-direct-links">
-                      {project.live && <a href={project.live} target="_blank" rel="noreferrer">View live ↗</a>}
-                      {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* =====================================================
-            RESUMES
-        ===================================================== */}
-
-        <section className="coming-section resume-section" id="resumes">
-          <div className="section-heading">
-            <div>
-              <div className="section-label">RÉSUMÉS</div>
-
-              <h2>
-                I currently maintain both a STEM resume and a routesetting
-                resume.
-              </h2>
-
-              <p>
-                Engineering and climbing have both become significant parts of
-                my professional life.
-              </p>
-            </div>
-          </div>
-
-          <div className="resume-preview">
-            {resumes.map((resume) => (
-              <article className="resume-card" key={resume.title}>
-                <div className="resume-card-top">
-                  <span className="resume-number">{resume.number}</span>
-                  <span className="resume-label">{resume.label}</span>
-                </div>
-
-                <h2>{resume.title}</h2>
-
-                <p>{resume.description}</p>
-
-                <div className="resume-actions">
-                  <a
-                    className="resume-button"
-                    href={resume.file}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View Résumé ↗
-                  </a>
-
-                  <a className="resume-download" href={resume.file} download>
-                    Download PDF ↓
-                  </a>
-                </div>
-                <div style={{marginTop:18, border:"1px solid rgba(240,158,109,.25)", borderRadius:8, overflow:"hidden", background:"#fff"}}>
-                  <iframe src={`${resume.file}#toolbar=0&navpanes=0&view=FitH`} title={`${resume.title} PDF preview`} loading="lazy" style={{width:"100%",height:430,border:0,display:"block"}} />
-                </div>
-                <p style={{fontSize:12,opacity:.7}}>PDF preview. Use View Résumé if your browser does not display embedded PDFs.</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* =====================================================
-            EXPERIENCE / TIMELINE
-        ===================================================== */}
-
-        <section className="timeline-section" id="experience">
-          <div className="timeline-heading">
-            <div className="section-label">TIMELINE</div>
-
-            <h2>Experience, education & certifications.</h2>
-
-            <p>
-              A timeline of my work, education, and other pursuits since
-              graduating in 2023.
-            </p>
-          </div>
-
-          <div className="timeline-list">
-            {(showFullTimeline ? timeline : timeline.slice(0, 3)).map((item) => {
-              const isOpen = openTimelineItem === item.id;
-              const canExpand = item.details && item.details.length > 0;
-
-              return (
-                <article
-                  className={`timeline-item ${isOpen ? "open" : ""}`}
-                  key={item.id}
-                >
-                  <div className="timeline-date">{item.date}</div>
-
-                  <div className="timeline-content">
-                    <div className="timeline-organization">
-                      {item.organization}
-                    </div>
-
-                    <h3>{item.title}</h3>
-
-                    <p className="timeline-summary">{item.summary}</p>
-
-                    {item.location && (
-                      <div className="timeline-location">{item.location}</div>
-                    )}
-
-                    {isOpen && item.details && (
-                      <div className="timeline-details">
-                        <ul>
-                          {item.details.map((detail) => (
-                            <li key={detail}>{detail}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    <div className="timeline-tags">
-                      {item.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="timeline-action">
-                    {canExpand ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleTimelineItem(item.id)}
-                        aria-expanded={isOpen}
-                      >
-                        {isOpen ? "Hide details −" : "View details +"}
-                      </button>
-                    ) : (
-                      <span className={`timeline-type ${item.type}`}>
-                        {item.type}
-                      </span>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          {timeline.length > 3 && (
-            <button className="section-expand-button" type="button"
-              aria-expanded={showFullTimeline}
-              onClick={() => setShowFullTimeline(current => !current)}>
-              {showFullTimeline ? "Show fewer experiences" : `Show all ${timeline.length} timeline entries`}
-              <span aria-hidden="true">{showFullTimeline ? " ↑" : " ↓"}</span>
-            </button>
-          )}
-        </section>
-
-        <PortfolioAdditions />
-
-        {/* =====================================================
-            ABOUT
-        ===================================================== */}
-
-        <section className="coming-section" id="about">
-          <div className="section-label">ABOUT</div>
-
-          <h2>A little more about me.</h2>
-
-          <div className="about-copy">
-            <p>
-              I studied computer science at UCCS and now work in cyber mission analysis. I enjoy the technical side of my work, especially figuring out how systems connect, troubleshooting problems, and making complicated information easier to use.
-            </p>
-            <p>
-              My career has given me the opportunities to diverge across multiple paths of interest, from engineering and cybersecurity to healthcare, research, and climbing. I like being able to bring what I learn in one area into something completely different.
-            </p>
-            <p>
-              Outside of work, I'm usually climbing, routesetting, coaching, or working on a project I thought would be fun to build. I'm passionate about mentorship and routesetting, and about making climbing more accessible to others. I've climbed up to V11, flashed multiple V10s, and am a board climber at heart. I love creating opportunities for people to try something new and grow through climbing. Being featured in Tension Climbing’s Board Report meant a lot to me, especially because the board climbing community is something I hold dearly.
-            </p>
-            <p>
-              I proactively seek opportunities to learn from routesetters and other setting teams through clinics, commercial setting, and competitions. In July 2026, I set commercially at First Ascent Block 37 in Chicago while learning from routesetter Brit Booth. I have also learned from Holly Chen at The Spot Denver and set a citizens' boulder for the Death Moth competition in January 2026. Brad Weaver, an Olympic and IFSC (now World Climbing) competition routesetter, has generously offered guidance as I begin my routesetting journey. I'm deeply appreciative of his support, the knowledge shared by other setters, and the continued encouragement and experience of my home gym's routesetting team.
-            </p>
-            <p>
-              You can see the <a href="https://www.instagram.com/p/DbGk6XglvJX/?img_index=6&amp;xtok=MTh3N2dyaHp3ZHpwZw==" target="_blank" rel="noopener noreferrer">Tension Climbing Board Report feature ↗</a>. This site is a place to keep track of the things I've built, the communities I've been part of, and the projects I want to keep improving.
-            </p>
-          </div>
-          <div style={{marginTop:28}}>
-            <h3 style={{fontSize:"1.1rem",marginBottom:8}}>Climbing, coaching & routesetting</h3>
-            <MiniPhotoSlides label="Climbing, coaching and routesetting" images={[
-              "aboutme-climbing1-.jpg", "aboutme-climbing2-.jpg", "aboutme-climbing-3.jpg",
-              "aboutme-routesetting-3.jpg", "about me setting 1.jpg", "about me setting 2.jpg",
-              "2026-07-15+BoardReport.jpg", "2026-08-31-climbing-magazine.jpg"
-            ]} />
-          </div>
-        </section>
-
-        <section className="portfolio-extra-section" id="associations" aria-labelledby="associations-heading">
-          <div className="section-label">ASSOCIATIONS & ORGANIZATIONS</div>
-          <h2 id="associations-heading">Organizations I've been part of.</h2>
-          <p className="extra-intro">A selection of academic, professional, athletic, and community organizations I've participated in, supported, or helped lead.</p>
-          <div className="associations-list">
-            {[
-              "UCCS Climbing Club · Founder & President",
-              "USA Climbing · Athlete, Coach & Routesetter",
-              "Escape Climbing · Escape Athlete",
-              "Society of Women Engineers (SWE)",
-              "Colorado Space Business Roundtable (CSBR) · Alumni Ambassador",
-              ...(showAllOrganizations ? [
-                "Aerospace States Association (ASA)", "AMTA Mock Trial · Outstanding Witness", "American Institute of Aeronautics and Astronautics (AIAA)", "Asian Vibes in Denver (AVID)", "Centura Diversity & Inclusion Council", "Colorado Space Grant Consortium (COSGC)", "Fellowship of Christian Athletes (FCA)", "Phi Alpha Delta (P.A.D.)", "Springs Rescue Mission · Volunteer", "UCCS Pre-Health Society", "UCCS Pre-Law Society"
-              ] : []),
-            ].map((name) => <span className="association-pill" key={name}>{name}</span>)}
-          </div>
-          <button className="section-expand-button" type="button" onClick={() => setShowAllOrganizations(v => !v)}>{showAllOrganizations ? "Show fewer organizations" : "Show all organizations"}</button>
-        </section>
-
-
-        <section className="portfolio-extra-section" id="climbing-competitions" aria-labelledby="competitions-heading">
-          <div className="section-label">CLIMBING COMPETITIONS</div>
-          <h2 id="competitions-heading">Competition results & placements.</h2>
-          <p className="extra-intro">A developing record of collegiate and open competitions. I am adding more dates, locations, and placements as I gather them.</p>
-          <div className="extra-grid" style={{margin:"22px 0 28px"}}>
-            <div><h3 style={{fontSize:"1.1rem",marginBottom:8}}>Heart and Soul · 2025</h3><MiniPhotoSlides label="Heart and Soul 2025" images={["heart and soul 2025.jpg"]} /></div>
-            <div><h3 style={{fontSize:"1.1rem",marginBottom:8}}>BFL6 · 2026</h3><MiniPhotoSlides label="BFL6 2026" images={["BFL 2026.jpg"]} /></div>
-          </div>
-          <div style={{margin:"22px 0 28px"}}>
-            <h3 style={{fontSize:"1.1rem",marginBottom:8}}>Competition photo highlights</h3>
-            <p className="extra-intro">Selected images from competitions and climbing events.</p>
-            <MiniPhotoSlides label="Competition highlights" images={[
-              "2025-09-25+MBP-1.jpg", "2025-09-25+MBP-2.jpg", "2025-09-25+MBP-3.jpg",
-              "2025-12-06+purepressure-1.jpg", "2025-12-06+purepressure-2.jpg", "2025-12-06+purepressure-3.jpg",
-              "2026-01-31-NYR-Arizona.jpg", "2025-08-02+HTC-1.jpg", "2025-08-02+HTC-3.jpg", "2025-08-02+HTC-4.jpg"
-            ]} />
-          </div>
-          <details className="competition-disclosure">
-            <summary>View competition results ({climbingCompetitions.length})</summary>
-            <p style={{padding:"0 20px",fontSize:13,opacity:.8}}>I’m continuing to add competition details as I gather dates, locations, and placements. Yellow highlights identify dates, locations, or placements I am still gathering.</p>
-            <div className="competition-table-wrap">
-              <table className="competition-table">
-                <thead><tr><th>Date</th><th>Competition</th><th>Gym / Location</th><th>Qualifiers</th><th>Finals</th></tr></thead>
-                <tbody>{competitionsNewestFirst.map((event, index) => <tr key={`${event.name}-${index}`}>
-                  <td>{/TBD|Date TBD|date TBD|month TBD/i.test(event.date) ? <span className="competition-missing">{event.date}</span> : event.date}</td><td><strong>{event.name}</strong>{event.note && <small>{event.note}</small>}{event.url && <a href={event.url} target="_blank" rel="noopener noreferrer">Results ↗</a>}</td>
-                  <td>{/TBD|location TBD|gym TBD/i.test(event.location) ? <span className="competition-missing">{event.location}</span> : event.location}</td><td>{/TBD|Not available|Results not provided/i.test(event.qualifiers) ? <span className="competition-missing">{event.qualifiers}</span> : event.qualifiers}</td><td>{/TBD|Not available/i.test(event.finals) ? <span className="competition-missing">{event.finals}</span> : event.finals}</td>
-                </tr>)}</tbody>
-              </table>
-            </div>
-          </details>
-        </section>
-
-        <section className="portfolio-extra-section" id="featured-organizations" aria-labelledby="featured-organizations-heading">
-          <div className="section-label">PUBLICATIONS & ORGANIZATIONS</div>
-          <h2 id="featured-organizations-heading">Featured in, involved with & connected to.</h2>
-          <p className="extra-intro">Selected publications, climbing organizations, and professional connections. Select a logo to read the related coverage or visit the organization. Podcast links will be added after publication. Each label identifies the relationship; logos do not imply endorsement.</p>
-          <div className="organization-logo-grid">
-            {partnerLogos.map(item => {
-              const content = <>
-                <img src={assetPath(`/images/${item.file}`)} alt={`${item.name} logo`} loading="lazy" style={["impactdriver.png", "escape-climbing.png"].includes(item.file) ? { background: "#080808", padding: "8px", objectFit: "contain" } : undefined} />
-                <strong>{item.name}</strong>
-                <span>{item.context}</span>
-                {item.url && <span className="organization-link-hint">View article or organization ↗</span>}
-              </>;
-              return item.url ? (
-                <a className="organization-logo-card organization-logo-link" key={item.file} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.name}: ${item.context}`}>
-                  {content}
-                </a>
-              ) : (
-                <div className="organization-logo-card" key={item.file}>{content}</div>
-              );
-            })}
-          </div>
-        </section>
-      </main>
-
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-
-      <footer className="footer">
-        <div className="footer-main">
-          <div className="footer-identity">
-            <strong>Tiana J. Schwarz</strong>
-
-            <div className="footer-contact">
-              <a
-                href="https://www.linkedin.com/in/tschwarz001/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-
-              <span>|</span>
-
-              <a
-                href="https://github.com/track001"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-
-              <span>|</span>
-
-              <a href="mailto:schwarztiana@gmail.com">schwarztiana@gmail.com</a>
-
-              <span>|</span>
-
-              <a href="tel:+17207175523">(720) 717-5523</a>
-            </div>
-          </div>
-
-          <div className="footer-mark" aria-hidden="true">
-            ✦ ❀ ✦
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© 2026 Ti Schwarz ✿ </span>
-        </div>
-      </footer>
+        {count>1 && <div className="thumbnail-strip" aria-label="Choose an image">{gallery.images.map((src,i)=><button type="button" className={i===index?"selected":""} key={src} aria-label={"View image "+(i+1)} aria-pressed={i===index} onClick={()=>setIndex(i)}><img loading="lazy" src={src} alt=""/></button>)}</div>}
+      </div>}
     </div>
-  );
+  </dialog>
+}
+function ProjectCard({project,onOpen,compact=false}: {project:Project;onOpen:(g:Gallery)=>void;compact?:boolean}) {
+  const show=()=>onOpen({title:project.title,images:project.images,project});
+  return <article className={"project-card"+(compact?" compact":"")+(project.planned?" planned":"")}>
+    <button type="button" className="project-main" onClick={show} aria-label={"View "+project.title+" details"}>
+      {project.images.length>0 ? <div className="project-thumb"><img src={project.images[0]} alt="" loading="lazy"/></div> : <div className="project-thumb placeholder" aria-hidden="true">◇</div>}
+      <div className="project-copy"><span className="project-category">{project.planned?"Planned":project.category}</span><h3>{project.title}</h3><p>{project.subtitle}</p>{!compact && <span className="project-tech">{project.stack.slice(0,3).join(" · ")}</span>}</div>
+      <span className="card-arrow" aria-hidden="true">›</span>
+    </button>
+    {!compact && (project.live || project.github || !project.planned) && <div className="project-actions">{project.live && <ExternalLink href={project.live}>Live site</ExternalLink>}{project.github && <ExternalLink href={project.github}>GitHub</ExternalLink>}<button className="text-button" type="button" onClick={show}>{project.images.length? "Details & previews ("+project.images.length+")":"Details"}</button></div>}
+  </article>
+}
+function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  const featured = [projects[4],projects[0],projects[3]];
+  return <>
+    <section className="hero-panel">
+      <div className="hero-copy">
+        <div className="eyebrow">Computer science · Cyber · Climbing</div>
+        <h1>Tiana Schwarz</h1>
+        <p className="hero-role">MRT-C Mission Analyst <span>·</span> Sustainment Cyber Test Engineer</p>
+        <p className="hero-intro">Computer science graduate with a background in cyber mission analysis, cybersecurity test and evaluation, software, automation, and technical documentation.</p>
+        <p className="hero-location">Colorado Springs, CO</p>
+        <div className="hero-actions"><ExternalLink className="button primary" href={resumes[0].file}>Technical résumé</ExternalLink><a className="button secondary" href="#projects">Projects <span aria-hidden="true">→</span></a><a href="#resumes" className="text-button">All résumés</a></div>
+      </div>
+      <div className="portrait"><div className="moon-frame"><img src={assetPath("/images/ti-portrait.webp")} alt="Tiana Schwarz"/></div><span className="portrait-star" aria-hidden="true">✧</span></div>
+    </section>
+    <div className="credential-band">
+      <a href="#credentials"><span className="small-dot"></span>CompTIA Security+</a><a href="#credentials">DoD IAT Level II</a><a href="#experience">B.S. Computer Science, Cum Laude</a><a href="#credentials">Active TS/SCI Clearance</a>
+    </div>
+    <div className="overview-grid">
+      <section className="surface overview-career">
+        <SectionTitle title="Experience" link="Full experience" href="#experience"/>
+        {briefRoles.map(role=><div key={role.title} className="role-row"><div className="role-marker" aria-hidden="true"></div><div><h3>{role.title}</h3><p className="muted">{role.org} <span>·</span> {role.dates}</p><p>{role.summary}</p></div></div>)}
+      </section>
+      <section className="surface overview-other">
+        <SectionTitle title="Beyond the desk" link="About" href="#about"/>
+        <p>I routeset, coach climbers, and build systems for the people and communities I care about.</p>
+        <div className="quick-links"><a href="#credentials"><strong>USA Climbing</strong><span>Level 1 Routesetter · Level 2 Coach</span><i aria-hidden="true">›</i></a><a href="#climbing"><strong>Competitive climbing</strong><span>Results and photo highlights</span><i aria-hidden="true">›</i></a><a href="#community"><strong>Community & service</strong><span>Mentorship and inclusive recreation</span><i aria-hidden="true">›</i></a></div>
+      </section>
+    </div>
+    <section className="featured-section"><SectionTitle title="Selected projects" link="All projects" href="#projects"/><div className="featured-grid">{featured.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen} compact/>)}</div></section>
+  </>;
+}
+function ProjectsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  const [search,S]=useState("");
+  const filtered=projects.filter(p=>[p.title,p.category,p.subtitle,p.description,...p.stack].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
+  return <><PageHeading title="Projects" detail="Software, research, competition systems, archives, and personal experiments."/><div className="toolbar"><label className="search"><span>Search projects</span><input value={search} onChange={e=>S(e.target.value)} placeholder="Search by project or technology"/></label><span className="results">{filtered.length} projects</span></div><div className="project-grid">{filtered.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen}/>)}</div>{filtered.length===0 && <p className="empty">No matching projects.</p>}</>;
+}
+function ExperiencePage() {
+  return <><PageHeading title="Experience" detail="Professional experience, education, and milestones."/><div className="actions page-actions"><ExternalLink className="button primary" href={resumes[0].file}>Technical résumé</ExternalLink><a className="button" href="#resumes">All résumés</a></div><div className="timeline-list">{timeline.map(item=><article className="timeline-entry surface" key={item.id}><div className="timeline-date">{item.date.replace(/—/g,"–")}<span>{item.type}</span></div><div><p className="eyebrow">{item.organization}</p><h2>{item.title}</h2>{item.location && <span className="muted">{item.location}</span>}<p>{item.summary}</p><Tags items={item.tags}/>{item.details?.length ? <details className="inline-details"><summary>Responsibilities</summary><ul>{item.details.map(detail=><li key={detail}>{detail}</li>)}</ul></details>:null}</div></article>)}</div></>;
+}
+function ResumesPage() {
+  return <><PageHeading title="Résumés" detail="Technical engineering and climbing-focused versions."/><div className="resume-grid">{resumes.map(r=><article className="surface resume-card" key={r.title}><div className="resume-icon" aria-hidden="true">▤</div><span className="eyebrow">{r.label}</span><h2>{r.title} résumé</h2><p>{r.description}</p><div className="actions"><ExternalLink className="button primary" href={r.file}>View PDF</ExternalLink><a className="button" href={r.file} download>Download ↓</a></div><ResumePreview file={r.file} title={r.title}/></article>)}</div></>;
+}
+function ResumePreview({file,title}: {file:string;title:string}) {
+  const [open,O]=useState(false);
+  return <details className="inline-details" onToggle={e=>O(e.currentTarget.open)}><summary>Preview résumé</summary>{open && <iframe className="pdf-preview" src={file+"#toolbar=0&navpanes=0&view=FitH"} title={title+" résumé PDF preview"} loading="lazy"/>}</details>;
+}
+function RecordRow({title,meta,body,children}: {title:string;meta:string;body:string;children?:React.ReactNode}) {
+  return <details className="record-row"><summary><div><h2>{title}</h2><p>{meta}</p></div><span className="record-plus" aria-hidden="true">+</span></summary><div className="record-detail"><p>{body}</p>{children}</div></details>;
+}
+function Filters({search,setSearch,time,setTime,category,setCategory,categories}: {search:string;setSearch:(s:string)=>void;time:Timeframe;setTime:(t:Timeframe)=>void;category?:string;setCategory?:(s:string)=>void;categories?:string[]}) {
+  return <div className="toolbar"><label className="search"><span>Search entries</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search entries"/></label>{categories && <label className="select-field"><span>Category</span><select value={category} onChange={e=>setCategory?.(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>}<label className="select-field"><span>Timeframe</span><select value={time} onChange={e=>setTime(e.target.value as Timeframe)}><option>All Time</option><option>Last 12 Months</option></select></label></div>;
+}
+const matches = (query:string, ...fields:(string|undefined)[]) => fields.join(" ").toLowerCase().includes(query.trim().toLowerCase());
+function CredentialsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  const [search,S]=useState(""); const [time,T]=useState<Timeframe>("All Time");
+  const items=newestFirst(recentOnly(credentials,time)).filter(c=>matches(search,c.title,c.issuer,c.detail,c.date));
+  return <><PageHeading title="Credentials" detail="Cybersecurity, coaching, routesetting, and ongoing professional development."/><Filters search={search} setSearch={S} time={time} setTime={T}/><div className="record-list">{items.map(c=><RecordRow key={c.title} title={c.title} meta={[c.issuer,c.date,c.validity].filter(Boolean).join(" · ")} body={c.detail}><PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching credentials.</p>}</>;
+}
+const recognitionCategories=["All","Writing & Media","Academic Honors","Climbing & Athletics"];
+function RecognitionPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  const [search,S]=useState("");const [time,T]=useState<Timeframe>("All Time");const [category,C]=useState("All");
+  const items=newestFirst(recentOnly(recognition,time)).filter(c=>(category==="All"||c.category===category)&&matches(search,c.title,c.source,c.description));
+  return <><PageHeading title="Recognition" detail="Writing, media features, academic honors, and competition results."/><Filters search={search} setSearch={S} time={time} setTime={T} categories={recognitionCategories} category={category} setCategory={C}/><div className="record-list">{items.map(c=><RecordRow key={c.title} title={c.title} meta={c.category+" · "+c.source} body={c.description}><div className="actions">{c.url && <ExternalLink className="text-button" href={c.url}>Read source</ExternalLink>}<PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching entries.</p>}<details className="surface collection"><summary>Featured publications & organizations <span>({partnerLogos.length})</span></summary><p className="muted">Each entry identifies my relationship with the organization; logos do not imply endorsement.</p><div className="organization-list">{partnerLogos.map(o=><div className="organization-row" key={o.name}><img src={assetPath("/images/"+o.file)} loading="lazy" alt=""/><div><strong>{o.name}</strong><p>{o.context}</p></div>{o.url && <ExternalLink className="text-button" href={o.url}>Source</ExternalLink>}</div>)}</div></details></>;
+}
+const associations = [
+  "UCCS Climbing Club · Founder & President","USA Climbing · Athlete, Coach & Routesetter","Escape Climbing · Escape Athlete","Society of Women Engineers (SWE)","Colorado Space Business Roundtable (CSBR) · Alumni Ambassador","Aerospace States Association (ASA)","AMTA Mock Trial · Outstanding Witness","American Institute of Aeronautics and Astronautics (AIAA)","Asian Vibes in Denver (AVID)","Centura Diversity & Inclusion Council","Colorado Space Grant Consortium (COSGC)","Fellowship of Christian Athletes (FCA)","Phi Alpha Delta (P.A.D.)","Springs Rescue Mission · Volunteer","UCCS Pre-Health Society","UCCS Pre-Law Society"
+];
+function CommunityPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  const [search,S]=useState("");const [time,T]=useState<Timeframe>("All Time");
+  const items=newestFirst(recentOnly(communityItems,time)).filter(c=>matches(search,c.title,c.category,c.organization,c.description));
+  return <><PageHeading title="Community" detail="Volunteer service, STEM outreach, healthcare access, and inclusive recreation."/><Filters search={search} setSearch={S} time={time} setTime={T}/><div className="record-list">{items.map(c=><RecordRow key={c.title} title={c.title} meta={c.category+" · "+c.dateLabel} body={c.description}>{c.organization && <p className="muted">{c.organization}</p>}<div className="actions"><PhotoButton title={c.title} images={c.images} onOpen={onOpen}/>{c.links?.map(l=><ExternalLink key={l.url} className="text-button" href={l.url}>{l.label.replace(/\s*↗$/,"")}</ExternalLink>)}{c.url && <ExternalLink className="text-button" href={c.url}>{(c.linkLabel||"Learn more").replace(/\s*↗$/,"")}</ExternalLink>}</div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching activities.</p>}<details className="surface collection"><summary>Associations & organizations <span>({associations.length})</span></summary><ul className="association-list">{associations.map(a=><li key={a}>{a}</li>)}</ul></details></>;
+}
+const aboutPhotos=["aboutme-climbing1-.jpg","aboutme-climbing2-.jpg","aboutme-climbing-3.jpg","aboutme-routesetting-3.jpg","about me setting 1.jpg","about me setting 2.jpg","2026-07-15+BoardReport.jpg","2026-08-31-climbing-magazine.jpg"];
+const competitionPhotos=["2025-09-25+MBP-1.jpg","2025-09-25+MBP-2.jpg","2025-09-25+MBP-3.jpg","2025-12-06+purepressure-1.jpg","2025-12-06+purepressure-2.jpg","2025-12-06+purepressure-3.jpg","2026-01-31-NYR-Arizona.jpg","2025-08-02+HTC-1.jpg","2025-08-02+HTC-3.jpg","2025-08-02+HTC-4.jpg"];
+function ClimbingPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  return <><PageHeading title="Climbing" detail="Athlete, USA Climbing Level 1 Routesetter, and Level 2 Youth Coach."/><div className="surface climbing-intro"><h2>Climbing, coaching & routesetting</h2><p>I’m passionate about mentorship, creating opportunities for people to grow through climbing, and making the sport more accessible. I've climbed up to V11, flashed multiple V10s, and am a board climber at heart.</p><div className="actions"><ExternalLink className="button" href="https://usac.climb8a.com/climber/29690465">USAC athlete profile</ExternalLink><a className="button" href="#credentials">Certifications</a><PhotoButton title="Climbing, coaching and routesetting" images={aboutPhotos} onOpen={onOpen}/></div></div><section className="surface climbing-block"><SectionTitle title="Competition record"/><p className="muted">Collegiate and open competitions. Entries with missing details are still being updated.</p><div className="actions gallery-links"><PhotoButton title="Competition highlights" images={competitionPhotos} onOpen={onOpen}/><PhotoButton title="Heart and Soul 2025" images={["heart and soul 2025.jpg"]} onOpen={onOpen}/><PhotoButton title="BFL6 2026" images={["BFL 2026.jpg"]} onOpen={onOpen}/></div><details className="inline-details competition"><summary>All competition results ({climbingCompetitions.length})</summary><div className="competition-table-wrap"><table><thead><tr><th>Date</th><th>Competition</th><th>Location</th><th>Qualifiers</th><th>Finals</th></tr></thead><tbody>{competitionsNewestFirst.map((event,i)=><tr key={event.name+i}><td>{event.date}</td><td><strong>{event.name}</strong>{event.note&&<small>{event.note}</small>}{event.url&&<ExternalLink href={event.url}>Results</ExternalLink>}</td><td>{event.location}</td><td>{event.qualifiers}</td><td>{event.finals}</td></tr>)}</tbody></table></div></details></section><a className="button" href="#recognition">Climbing recognition & media →</a></>;
+}
+function AboutPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  return <><PageHeading title="About me"/><section className="surface about-panel"><div className="about-copy"><p>I studied computer science at UCCS and now work in cyber mission analysis. I enjoy the technical side of my work, especially figuring out how systems connect, troubleshooting problems, and making complicated information easier to use.</p><p>My career has given me opportunities across multiple paths of interest, from engineering and cybersecurity to healthcare, research, and climbing. I like being able to bring what I learn in one area into something completely different.</p><p>Outside of work, I'm usually climbing, routesetting, coaching, or working on a project I thought would be fun to build. I'm passionate about mentorship and routesetting, and about making climbing more accessible to others. I've climbed up to V11, flashed multiple V10s, and am a board climber at heart. Being featured in Tension Climbing’s Board Report meant a lot to me because the board climbing community is something I hold dearly.</p><details className="inline-details"><summary>My routesetting journey</summary><p>I proactively seek opportunities to learn from routesetters and other setting teams through clinics, commercial setting, and competitions. In July 2026, I set commercially at First Ascent Block 37 in Chicago while learning from routesetter Brit Booth. I have also learned from Holly Chen at The Spot Denver and set a citizens' boulder for the Death Moth competition in January 2026. Brad Weaver, an Olympic and IFSC (now World Climbing) competition routesetter, has generously offered guidance as I begin my routesetting journey. I'm deeply appreciative of his support, the knowledge shared by other setters, and the continued encouragement and experience of my home gym's routesetting team.</p><p><ExternalLink href="https://www.instagram.com/p/DbGk6XglvJX/?img_index=6&xtok=MTh3N2dyaHp3ZHpwZw==">Tension Climbing Board Report feature</ExternalLink></p></details><div className="actions"><PhotoButton title="Climbing, coaching and routesetting" images={aboutPhotos} onOpen={onOpen}/><a className="button" href="#climbing">Climbing profile</a><a className="button" href="#community">Community</a></div></div><div className="about-aside"><div className="moon-frame"><img src={assetPath("/images/ti-portrait.webp")} alt="Tiana Schwarz"/></div><blockquote>“Further up and further in!”<cite>C. S. Lewis, <em>The Last Battle</em></cite></blockquote><ContactLinks/></div></section></>;
+}
+export default function App() {
+  const [page,setPage]=useState<Page>(getPage);
+  const [gallery,G]=useState<Gallery|null>(null);
+  const mainRef=useRef<HTMLElement>(null);
+  useEffect(()=>{const handle=()=>{setPage(getPage());G(null);window.scrollTo(0,0);};window.addEventListener("hashchange",handle);return ()=>window.removeEventListener("hashchange",handle)},[]);
+  const label=navigation.find(n=>n.id===page)?.label||"Overview";
+  useEffect(()=>{document.title=(page==="overview"?"Tiana Schwarz | Personal Portfolio":label+" | Tiana Schwarz");},[page,label]);
+  let content:React.ReactNode;
+  switch(page){
+    case "projects":content=<ProjectsPage onOpen={G}/>;break;
+    case "experience":content=<ExperiencePage/>;break;
+    case "resumes":content=<ResumesPage/>;break;
+    case "credentials":content=<CredentialsPage onOpen={G}/>;break;
+    case "recognition":content=<RecognitionPage onOpen={G}/>;break;
+    case "community":content=<CommunityPage onOpen={G}/>;break;
+    case "climbing":content=<ClimbingPage onOpen={G}/>;break;
+    case "about":content=<AboutPage onOpen={G}/>;break;
+    default:content=<Overview onOpen={G}/>;
+  }
+  return <div className="site-shell">
+    <div className="art-background" aria-hidden="true"/>
+    <a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();mainRef.current?.focus()}}>Skip to content</a>
+    <aside className="sidebar">
+      <a className="brand" href="#overview"><span className="brand-moon" aria-hidden="true">✦</span><span>Tiana Schwarz<small>Personal portfolio</small></span></a>
+      <nav className="nav-links" aria-label="Portfolio sections">{navigation.map(n=><a key={n.id} href={"#"+n.id} aria-current={page===n.id?"page":undefined} className={page===n.id?"active":""}><span className="nav-icon" aria-hidden="true">{n.icon}</span>{n.label}</a>)}</nav>
+      <div className="sidebar-bottom"><span className="location"><span className="small-dot"></span>Colorado Springs, CO</span><ContactLinks/></div>
+    </aside>
+    <div className="main-shell"><main ref={mainRef} tabIndex={-1} id="main-content" className="page-content" key={page}>{content}</main>
+      <footer><span>© 2026 Ti Schwarz</span><ContactLinks/><ExternalLink href="https://www.artic.edu/artworks/16554">Background: Claude Monet, The Artist’s House at Argenteuil</ExternalLink></footer>
+    </div>
+    {gallery && <GalleryDialog key={gallery.title} gallery={gallery} onClose={()=>G(null)}/>}
+  </div>
 }
