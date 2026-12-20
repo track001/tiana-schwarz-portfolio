@@ -498,7 +498,7 @@ function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
   const ref=useRef<HTMLDialogElement>(null);
   const [index,setIndex]=useState(0);
   useEffect(()=>{
-    const dialog=ref.current;
+    const dialog=ref.current as (HTMLDialogElement & {open:boolean;showModal:()=>void;close:()=>void}) | null;
     const previous=document.activeElement as HTMLElement | null;
     if(dialog && !dialog.open) dialog.showModal();
     return ()=>{if(dialog?.open)dialog.close(); previous?.focus({preventScroll:true});};
@@ -578,7 +578,7 @@ function ResumesPage() {
 }
 function ResumePreview({file,title}: {file:string;title:string}) {
   const [open,O]=useState(false);
-  return <details className="inline-details" onToggle={e=>O(e.currentTarget.open)}><summary>Preview résumé</summary>{open && <iframe className="pdf-preview" src={file+"#toolbar=0&navpanes=0&view=FitH"} title={title+" résumé PDF preview"} loading="lazy"/>}</details>;
+  return <details className="inline-details" onToggle={e=>O(e.currentTarget.hasAttribute("open"))}><summary>Preview résumé</summary>{open && <iframe className="pdf-preview" src={file+"#toolbar=0&navpanes=0&view=FitH"} title={title+" résumé PDF preview"} loading="lazy"/>}</details>;
 }
 function RecordRow({title,meta,body,children}: {title:string;meta:string;body:string;children?:React.ReactNode}) {
   return <details className="record-row"><summary><div><h2>{title}</h2><p>{meta}</p></div><span className="record-plus" aria-hidden="true">+</span></summary><div className="record-detail"><p>{body}</p>{children}</div></details>;
