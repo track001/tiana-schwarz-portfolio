@@ -331,3 +331,43 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 .monet-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .timeline-links{margin:8px 0 4px;flex-wrap:wrap}
 @media(max-width:650px){.record-row summary.dated-summary{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}.dated-summary .record-heading{grid-column:1;grid-row:1}.dated-summary .record-date{grid-column:1;grid-row:2;text-align:left;max-width:none}.dated-summary .record-plus{grid-column:2;grid-row:1 / span 2}}
+
+/* Warm, understated controls that fit the painted night-sky palette. */
+.nav-links a{padding-left:15px;letter-spacing:.012em;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.nav-links a.active{background:linear-gradient(100deg,rgba(151,65,71,.29),rgba(102,46,58,.16));border-color:#d69a8299;color:#ffe0cb;box-shadow:0 0 18px #e18c713f,inset 0 0 12px #e7998312}
+.nav-links a.active::before{background:#f4ba9f;box-shadow:0 0 9px #eeae91}
+.nav-links a:hover:not(.active){background:#d88f7812;color:var(--accent-strong);border-color:#e7998347;box-shadow:0 0 10px #d88f7814}
+.button,.text-button{min-height:36px;border-radius:8px;font-weight:550;letter-spacing:.012em;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.button{background:linear-gradient(150deg,#4a2934a3,#271b25e0);border:1px solid #e5ac8b4f;color:#f1d5c3;box-shadow:inset 0 1px 0 #efb99a12}
+.button.primary{background:linear-gradient(135deg,#785047,#51303a 72%,#432936);color:#fff0df;border-color:#e1a58f9c;box-shadow:0 2px 10px #cd806626,inset 0 1px 0 #ffd3ab20}
+.button:hover,.button.primary:hover{background:linear-gradient(135deg,#805045,#562e39);border-color:#efbd9c;color:#fff0df;box-shadow:0 0 15px #ea9b7550,inset 0 1px 0 #ffd3ab35}
+.button:active{box-shadow:inset 0 1px 6px #170d15ae}
+.text-button{background:transparent;border-color:transparent;color:#ebbaa5;border-radius:6px;padding:6px 8px}
+.text-button:hover{background:#e799830e;color:#fce0cc;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.section-heading a{padding:4px 0;border-bottom:1px solid #e799832e;transition:border-color .2s,color .2s}
+.section-heading a:hover{border-color:var(--accent);text-decoration:none}
+.quick-links a{padding-right:0;transition:color .2s,background .2s}
+.quick-links a:hover strong{color:var(--accent-strong)}
+.project-main{grid-template-columns:100px minmax(0,1fr)}
+.project-card.compact .project-main{grid-template-columns:65px minmax(0,1fr)}
+.project-card:hover{border-color:#dca18a83;box-shadow:0 0 14px #d88f781c}
+.project-actions .text-button{padding:4px 7px}
+.gallery-controls button.arrow{width:auto;min-width:68px;font:550 12px/1.3 Inter,"Segoe UI",sans-serif;padding:7px 10px}
+.close-button:hover{box-shadow:0 0 13px #e7998345}
+.timeline-entry.surface{padding:16px 20px}
+.timeline-entry h2{font-size:21px}
+.timeline-entry p:not(.eyebrow){margin:6px 0 8px}
+.timeline-date{font-size:13px;text-transform:none}
+.experience-collection{padding:15px 20px}
+.experience-collection .timeline-list{margin-top:12px;gap:8px}
+.experience-collection .timeline-compact{background:#170f156b;padding:12px 14px;box-shadow:none;grid-template-columns:147px minmax(0,1fr)}
+.timeline-compact h2{font:600 15px/1.35 Inter,"Segoe UI",sans-serif;margin:4px 0}
+.timeline-compact .eyebrow{font-size:10px}
+.timeline-compact p:not(.eyebrow){font-size:13px;line-height:1.5;margin:4px 0}
+.art-background::after{animation:ambient-twinkle 7s ease-in-out infinite alternate}
+@keyframes ambient-twinkle{0%{opacity:.55}44%{opacity:.9}100%{opacity:.7}}
+@media(max-width:1120px){.project-main{grid-template-columns:78px minmax(0,1fr)}.project-card.compact .project-main{grid-template-columns:70px minmax(0,1fr)}}
+@media(max-width:900px){.nav-links a{padding-left:10px}.project-card.compact .project-main{grid-template-columns:48px minmax(0,1fr)}}
+@media(max-width:640px){.nav-links a{padding:7px 9px}.project-main{grid-template-columns:82px minmax(0,1fr)}.project-card.compact .project-main{grid-template-columns:62px minmax(0,1fr)}.experience-collection{padding:13px 14px}.experience-collection .timeline-compact{grid-template-columns:1fr;gap:7px}.timeline-entry.surface{padding:14px 16px}}
+@media(max-width:350px){.project-main{grid-template-columns:60px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.art-background::after{animation:none}}

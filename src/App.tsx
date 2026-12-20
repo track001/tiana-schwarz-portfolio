@@ -30,6 +30,8 @@ type Resume = {
 type TimelineItem = {
   id: string;
   date: string;
+  sortDate: string;
+  earlier?: boolean;
   organization: string;
   title: string;
   location?: string;
@@ -37,7 +39,7 @@ type TimelineItem = {
   details?: string[];
   links?: { label: string; url: string }[];
   tags: string[];
-  type: "work" | "certification" | "education";
+  type: "work" | "research" | "certification" | "education";
 };
 
 /* =========================================================
@@ -261,7 +263,8 @@ const resumes: Resume[] = [
 const timeline: TimelineItem[] = [
   {
     id: "pts",
-    date: "AUG 2026 — PRESENT",
+    sortDate: "9999-12-31",
+    date: "Aug 2026 – Present",
     organization: "PACIFIC TECHNOLOGIES & SOLUTIONS / GOLDBELT",
     title: "MRT-C Mission Analyst",
     location: "Colorado Springs, CO",
@@ -286,15 +289,16 @@ const timeline: TimelineItem[] = [
   },
   {
     id: "brawn-2026",
-    date: "NOV 6–7, 2026",
+    sortDate: "2026-11-07",
+    date: "Nov 6–7, 2026",
     organization: "SPRINGS CLIMBING CENTER · BATTLE OF BRAWN",
     title: "Competition Operations & Scoring Manager",
     location: "Colorado Springs, CO",
     summary: "Managed scoring and competition operations for Battle of Brawn 2026, coordinating the technical workflows that support qualifier rankings, finals scoring, and results publication.",
     details: [
-      "Coordinate qualifier data collection, entry validation, category rankings, and advancement to finals.",
-      "Manage competition scoring controls, timing, projected standings, and results communication with event staff.",
-      "Develop and maintain the competition operations platform, integrating React/TypeScript interfaces, Python-based data processing, and PowerShell automation."
+      "Coordinated qualifier data collection, entry validation, category rankings, and advancement to finals.",
+      "Managed finals scoring controls, timing, projected standings, and results communication with event staff.",
+      "Develop and maintain the React/TypeScript competition operations hub from 2025 to present, with Python data processing, PowerShell automation, and version-controlled GitHub Pages deployment."
     ],
     tags: ["Competition Operations", "Scoring Systems", "Data Validation", "React", "TypeScript", "Python", "PowerShell"],
     links: [
@@ -305,7 +309,8 @@ const timeline: TimelineItem[] = [
   },
   {
     id: "l1",
-    date: "JUL 2026",
+    sortDate: "2026-07-12",
+    date: "Jul 2026",
     organization: "USA CLIMBING",
     title: "Level 1 Routesetter",
     summary: "Earned USA Climbing Level 1 Routesetter certification.",
@@ -313,8 +318,24 @@ const timeline: TimelineItem[] = [
     type: "certification",
   },
   {
+    id: "awmi",
+    sortDate: "2026-07-22",
+    date: "Jun 2026 – Jul 2026",
+    organization: "ANDREW WOMMACK MINISTRIES / CHARIS BIBLE COLLEGE",
+    title: "Intranet Support Technician",
+    location: "Woodland Park, CO",
+    summary: "Supported enterprise intranet and Microsoft 365 systems, troubleshooting SharePoint and Teams issues and resolving employee service requests.",
+    details: [
+      "Troubleshot SharePoint pages, permissions, and intranet content; managed support tickets and communicated resolutions to requesters.",
+      "Supported Microsoft 365 collaboration systems, site administration, and documentation."
+    ],
+    tags: ["SharePoint", "Microsoft 365", "Teams", "ConnectWise", "Technical Support"],
+    type: "work",
+  },
+  {
     id: "nlogic",
-    date: "JAN 2024 – OCT 2025",
+    sortDate: "2025-10-17",
+    date: "Jan 2024 – Oct 2025",
     organization: "NLOGIC / KBR",
     title: "Sustainment Cyber Test Engineer",
     location: "Colorado Springs, CO",
@@ -338,7 +359,8 @@ const timeline: TimelineItem[] = [
   },
   {
     id: "security-plus",
-    date: "MAY 2024",
+    sortDate: "2024-05-29",
+    date: "May 2024",
     organization: "COMPTIA",
     title: "Security+",
     summary: "Earned CompTIA Security+ certification.",
@@ -347,7 +369,8 @@ const timeline: TimelineItem[] = [
   },
   {
     id: "orchard",
-    date: "MAY 2023 – JAN 2024",
+    sortDate: "2024-01-05",
+    date: "May 2023 – Jan 2024",
     organization: "ORCHARD ALLIANCE",
     title: "Systems Migration Intern",
     location: "Colorado Springs, CO",
@@ -360,12 +383,77 @@ const timeline: TimelineItem[] = [
     type: "work",
   },
   {
+    id: "pharmacy",
+    sortDate: "2023-12-31",
+    earlier: true,
+    date: "Dec 2020 – Dec 2023",
+    organization: "CENTURA HEALTH / PENROSE HOSPITAL",
+    title: "Certified Inpatient Pharmacy Technician",
+    location: "Colorado Springs, CO",
+    summary: "Collected medication histories, identified prescription and dosing discrepancies, and coordinated medication reconciliation with clinical staff and outside pharmacies.",
+    tags: ["Medication Reconciliation", "Epic", "Patient Safety"],
+    type: "work",
+  },
+  {
+    id: "patient-access",
+    sortDate: "2022-12-31",
+    earlier: true,
+    date: "Jan 2022 – Dec 2022",
+    organization: "CENTURA HEALTH",
+    title: "Patient Access Representative, Emergency Department",
+    location: "Colorado Springs, CO",
+    summary: "Supported emergency department registration, patient record accuracy, and clinical communication workflows.",
+    tags: ["Healthcare Operations", "Clinical Systems"],
+    type: "work",
+  },
+  {
+    id: "ares",
+    sortDate: "2022-01-01",
+    earlier: true,
+    date: "2022",
+    organization: "UCCS · COLORADO SPACE GRANT CONSORTIUM",
+    title: "Undergraduate Research Group Lead, A.R.E.S.",
+    location: "Colorado Springs, CO",
+    summary: "Led a three-person team developing a wearable multi-IMU prototype for astronaut movement analysis; presented at the Colorado Space Grant Consortium symposium and earned Best Design.",
+    details: [
+      "Integrated Arduino-based inertial sensors, I2C/SPI interfaces, and onboard microSD data logging.",
+      "Used MATLAB-based kinematic modeling to analyze acceleration, angular velocity, and off-planet loading."
+    ],
+    tags: ["Arduino", "C++", "MATLAB", "Embedded Systems", "Research"],
+    type: "research",
+  },
+  {
+    id: "retail-pharmacy",
+    sortDate: "2020-10-31",
+    earlier: true,
+    date: "Jan 2019 – Oct 2020",
+    organization: "CVS PHARMACY",
+    title: "Retail Pharmacy Technician",
+    location: "Castle Rock, CO",
+    summary: "Supported prescription processing, insurance claims, and medication access using pharmacy information systems.",
+    tags: ["Pharmacy Operations", "RxConnect"],
+    type: "work",
+  },
+  {
+    id: "uccs-oit",
+    sortDate: "2020-06-30",
+    earlier: true,
+    date: "Aug 2019 – Jun 2020",
+    organization: "UCCS · OFFICE OF INFORMATION TECHNOLOGY",
+    title: "Web Services Technician",
+    location: "Colorado Springs, CO",
+    summary: "Maintained university web content, resolved web support requests, and tracked technical issues using Drupal and Cherwell ITSM.",
+    tags: ["Drupal", "Cherwell ITSM", "Web Support"],
+    type: "work",
+  },
+  {
     id: "uccs",
-    date: "2023",
+    sortDate: "2023-12-01",
+    date: "Dec 2023",
     organization: "UNIVERSITY OF COLORADO COLORADO SPRINGS",
     title: "B.S. Computer Science",
     location: "Colorado Springs, CO",
-    summary: "Graduated cum laude from the University of Colorado.",
+    summary: "Graduated Cum Laude with a B.S. in Computer Science from UCCS.",
     tags: ["Computer Science", "Cum Laude"],
     type: "education",
   },
@@ -523,16 +611,16 @@ const competitionsNewestFirst = [...climbingCompetitions].sort((a, b) => competi
 
 
 type Page = "overview" | "projects" | "experience" | "resumes" | "credentials" | "recognition" | "community" | "climbing" | "about";
-const navigation: {id: Page; label: string; icon: string}[] = [
-  {id:"overview",label:"Overview",icon:"✦"},
-  {id:"projects",label:"Projects",icon:"◇"},
-  {id:"experience",label:"Experience",icon:"◫"},
-  {id:"resumes",label:"Résumés",icon:"▤"},
-  {id:"credentials",label:"Credentials",icon:"⊙"},
-  {id:"recognition",label:"Recognition",icon:"✧"},
-  {id:"community",label:"Community",icon:"◎"},
-  {id:"climbing",label:"Climbing",icon:"△"},
-  {id:"about",label:"About",icon:"○"}
+const navigation: {id: Page; label: string}[] = [
+  {id:"overview",label:"Overview"},
+  {id:"projects",label:"Projects"},
+  {id:"experience",label:"Experience"},
+  {id:"resumes",label:"Résumés"},
+  {id:"credentials",label:"Credentials"},
+  {id:"recognition",label:"Recognition"},
+  {id:"community",label:"Community"},
+  {id:"climbing",label:"Climbing"},
+  {id:"about",label:"About"}
 ];
 const aliases: Record<string, Page> = {top:"overview",work:"projects",certifications:"credentials",associations:"community","featured-organizations":"recognition","climbing-competitions":"climbing"};
 function getPage(): Page {
@@ -544,18 +632,18 @@ type Gallery = { title: string; images: string[]; project?: Project };
 const imagePaths = (files?: string[]) => (files || []).map(file => assetPath("/images/" + file));
 const briefRoles = [
   {title:"MRT-C Mission Analyst",org:"Pacific Technologies & Solutions",dates:"Aug 2026 – Present",summary:"Mission thread and cyber terrain analysis, system dependency mapping, and operational cyber risk assessment (ORA/ADP)."},
-  {title:"Sustainment Cyber Test Engineer",org:"nLogic / KBR",dates:"Jan 2024 – Oct 2025",summary:"MILSATCOM cyber T&E, RMF and DISA STIG compliance, vulnerability assessment, and PowerShell automation."},
-  {title:"Competition Operations & Scoring Manager",org:"Springs Climbing Center · Battle of Brawn",dates:"Nov 6–7, 2026",summary:"Qualifier and finals scoring, ranking validation, event timing, and results publication."}
+  {title:"Competition Operations & Scoring Manager",org:"Springs Climbing Center · Battle of Brawn",dates:"Nov 6–7, 2026",summary:"Qualifier and finals scoring, ranking validation, event timing, and results publication."},
+  {title:"Sustainment Cyber Test Engineer",org:"nLogic / KBR",dates:"Jan 2024 – Oct 2025",summary:"MILSATCOM cyber T&E, RMF and DISA STIG compliance, vulnerability assessment, and PowerShell automation."}
 ];
 
 function ExternalLink({href, children, className = ""}: {href: string; children: React.ReactNode; className?: string}) {
-  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<span className="external" aria-hidden="true"> ↗</span></a>;
+  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 function PageHeading({title,detail}: {title:string;detail?:string}) {
   return <header className="page-heading"><h1>{title}</h1>{detail && <p>{detail}</p>}</header>;
 }
 function SectionTitle({title,link,href}: {title:string;link?:string;href?:string}) {
-  return <div className="section-heading"><h2>{title}</h2>{link && href && <a href={href}>{link} <span aria-hidden="true">→</span></a>}</div>;
+  return <div className="section-heading"><h2>{title}</h2>{link && href && <a href={href}>{link}</a>}</div>;
 }
 function Tags({items}: {items:string[]}) {
   return <div className="tags">{items.map(item=><span key={item}>{item}</span>)}</div>;
@@ -570,7 +658,7 @@ function ContactLinks() {
 }
 function PhotoButton({title,images,onOpen}: {title:string;images?:string[];onOpen:(g:Gallery)=>void}) {
   if(!images?.length) return null;
-  return <button className="text-button photo-button" type="button" onClick={()=>onOpen({title,images:imagePaths(images)})}>View photos ({images.length}) <span aria-hidden="true">↗</span></button>;
+  return <button className="text-button photo-button" type="button" onClick={()=>onOpen({title,images:imagePaths(images)})}>View photos ({images.length})</button>;
 }
 function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
   const ref=useRef<HTMLDialogElement>(null);
@@ -591,9 +679,9 @@ function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
       {count>0 && <div className="gallery">
         <div className="gallery-image"><img src={gallery.images[index]} alt={gallery.title+" preview "+(index+1)+" of "+count}/></div>
         <div className="gallery-controls">
-          {count>1 && <button type="button" className="button arrow" onClick={()=>step(-1)} aria-label="Previous image">‹</button>}
+          {count>1 && <button type="button" className="button arrow" onClick={()=>step(-1)} aria-label="Previous image">Previous</button>}
           <span aria-live="polite"> {index+1} / {count} </span>
-          {count>1 && <button type="button" className="button arrow" onClick={()=>step(1)} aria-label="Next image">›</button>}
+          {count>1 && <button type="button" className="button arrow" onClick={()=>step(1)} aria-label="Next image">Next</button>}
           <ExternalLink className="text-button full-image" href={gallery.images[index]}>Full image</ExternalLink>
         </div>
         {count>1 && <div className="thumbnail-strip" aria-label="Choose an image">{gallery.images.map((src,i)=><button type="button" className={i===index?"selected":""} key={src} aria-label={"View image "+(i+1)} aria-pressed={i===index} onClick={()=>setIndex(i)}><img loading="lazy" src={src} alt=""/></button>)}</div>}
@@ -605,9 +693,8 @@ function ProjectCard({project,onOpen,compact=false}: {project:Project;onOpen:(g:
   const show=()=>onOpen({title:project.title,images:project.images,project});
   return <article className={"project-card"+(compact?" compact":"")+(project.planned?" planned":"")}>
     <button type="button" className="project-main" onClick={show} aria-label={"View "+project.title+" details"}>
-      {project.images.length>0 ? <div className="project-thumb"><img src={project.images[0]} alt="" loading="lazy"/></div> : <div className="project-thumb placeholder" aria-hidden="true">◇</div>}
+      {project.images.length>0 ? <div className="project-thumb"><img src={project.images[0]} alt="" loading="lazy"/></div> : <div className="project-thumb placeholder" aria-hidden="true"/>}
       <div className="project-copy"><span className="project-category">{project.planned?"Planned":project.category}</span><h3>{project.title}</h3><p>{project.subtitle}</p>{!compact && <span className="project-tech">{project.stack.slice(0,3).join(" · ")}</span>}</div>
-      <span className="card-arrow" aria-hidden="true">›</span>
     </button>
     {!compact && (project.live || project.github || !project.planned) && <div className="project-actions">{project.live && <ExternalLink href={project.live}>Live site</ExternalLink>}{project.github && <ExternalLink href={project.github}>GitHub</ExternalLink>}<button className="text-button" type="button" onClick={show}>{project.images.length? "Details & previews ("+project.images.length+")":"Details"}</button></div>}
   </article>
@@ -625,9 +712,9 @@ function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
         <p className="hero-role">MRT-C Mission Analyst <span>·</span> Sustainment Cyber Test Engineer</p>
         <p className="hero-intro">Computer science graduate with a background in cyber mission analysis, cybersecurity test and evaluation, software, automation, and technical documentation.</p>
         <p className="hero-location">Colorado Springs, CO</p>
-        <div className="hero-actions"><ExternalLink className="button primary" href={resumes[0].file}>Technical résumé</ExternalLink><a className="button secondary" href="#projects">Projects <span aria-hidden="true">→</span></a><a href="#resumes" className="text-button">All résumés</a></div>
+        <div className="hero-actions"><ExternalLink className="button primary" href={resumes[0].file}>Technical résumé</ExternalLink><a className="button secondary" href="#projects">Projects</a><a href="#resumes" className="text-button">All résumés</a></div>
       </div>
-      <div className="portrait"><div className="moon-frame"><img src={assetPath("/images/ti-portrait.webp")} alt="Tiana Schwarz"/></div><span className="portrait-star" aria-hidden="true">✧</span></div>
+      <div className="portrait"><div className="moon-frame"><img src={assetPath("/images/ti-portrait.webp")} alt="Tiana Schwarz"/></div></div>
     </section>
     <div className="credential-band">
       <a href="#credentials"><span className="small-dot"></span>CompTIA Security+</a><a href="#credentials">DoD IAT Level II</a><a href="#experience">B.S. Computer Science, Cum Laude</a><a href="#credentials">Active TS/SCI Clearance</a>
@@ -641,7 +728,7 @@ function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
         <SectionTitle title="Beyond the desk" link="About" href="#about"/>
         <p>I routeset, coach climbers, and build systems for the people and communities I care about.</p>
         <MonetNote/>
-        <div className="quick-links"><a href="#credentials"><strong>USA Climbing</strong><span>Level 1 Routesetter · Level 2 Coach</span><i aria-hidden="true">›</i></a><a href="#climbing"><strong>Competitive climbing</strong><span>Results and photo highlights</span><i aria-hidden="true">›</i></a><a href="#community"><strong>Community & service</strong><span>Mentorship and inclusive recreation</span><i aria-hidden="true">›</i></a></div>
+        <div className="quick-links"><a href="#credentials"><strong>USA Climbing</strong><span>Level 1 Routesetter · Level 2 Coach</span></a><a href="#climbing"><strong>Competitive climbing</strong><span>Results and photo highlights</span></a><a href="#community"><strong>Community & service</strong><span>Mentorship and inclusive recreation</span></a></div>
       </section>
     </div>
     <section className="featured-section"><SectionTitle title="Selected projects" link="All projects" href="#projects"/><div className="featured-grid">{featured.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen} compact/>)}</div></section>
@@ -652,11 +739,37 @@ function ProjectsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
   const filtered=projects.filter(p=>[p.title,p.category,p.subtitle,p.description,...(p.details || []),...p.stack].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
   return <><PageHeading title="Projects" detail="Software, research, competition systems, archives, and personal experiments."/><div className="toolbar"><label className="search"><span>Search projects</span><input value={search} onChange={e=>S(e.target.value)} placeholder="Search by project or technology"/></label><span className="results">{filtered.length} projects</span></div><div className="project-grid">{filtered.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen}/>)}</div>{filtered.length===0 && <p className="empty">No matching projects.</p>}</>;
 }
+function TimelineEntry({item,compact=false}: {item:TimelineItem;compact?:boolean}) {
+  return <article className={"timeline-entry surface"+(compact?" timeline-compact":"")} key={item.id}>
+    <div className="timeline-date">{item.date}<span>{item.type==="work"?"Professional":item.type==="research"?"Research":item.type}</span></div>
+    <div>
+      <p className="eyebrow">{item.organization}</p><h2>{item.title}</h2>
+      {item.location && <span className="muted">{item.location}</span>}
+      <p>{item.summary}</p>
+      {!compact && <Tags items={item.tags}/>}
+      {item.links?.length ? <div className="actions timeline-links">{item.links.map(link=><ExternalLink key={link.url} className="text-button" href={link.url}>{link.label}</ExternalLink>)}</div>:null}
+      {item.details?.length ? <details className="inline-details"><summary>Responsibilities</summary><ul>{item.details.map(detail=><li key={detail}>{detail}</li>)}</ul></details>:null}
+    </div></article>;
+}
 function ExperiencePage() {
-  return <><PageHeading title="Experience" detail="Professional experience, education, and milestones."/><div className="actions page-actions"><ExternalLink className="button primary" href={resumes[0].file}>Technical résumé</ExternalLink><a className="button" href="#resumes">All résumés</a></div><div className="timeline-list">{timeline.map(item=><article className="timeline-entry surface" key={item.id}><div className="timeline-date">{item.date.replace(/—/g,"–")}<span>{item.type}</span></div><div><p className="eyebrow">{item.organization}</p><h2>{item.title}</h2>{item.location && <span className="muted">{item.location}</span>}<p>{item.summary}</p><Tags items={item.tags}/>{item.links?.length ? <div className="actions timeline-links">{item.links.map(link=><ExternalLink key={link.url} className="text-button" href={link.url}>{link.label}</ExternalLink>)}</div>:null}{item.details?.length ? <details className="inline-details"><summary>Responsibilities</summary><ul>{item.details.map(detail=><li key={detail}>{detail}</li>)}</ul></details>:null}</div></article>)}</div></>;
+  const sorted=[...timeline].sort((a,b)=>b.sortDate.localeCompare(a.sortDate));
+  const recent=sorted.filter(item=>item.type==="work"&&!item.earlier);
+  const earlier=sorted.filter(item=>item.earlier);
+  const milestones=sorted.filter(item=>item.type==="certification"||item.type==="education");
+  return <><PageHeading title="Experience" detail="Professional and research experience, ordered by most recent activity."/>
+    <div className="actions page-actions"><ExternalLink className="button primary" href={resumes[0].file}>Technical résumé</ExternalLink><a className="button" href="#resumes">All résumés</a></div>
+    <div className="timeline-list">{recent.map(item=><TimelineEntry key={item.id} item={item}/>)}</div>
+    <details className="surface collection experience-collection"><summary>Earlier experience &amp; research <span>({earlier.length})</span></summary>
+      <div className="timeline-list">{earlier.map(item=><TimelineEntry key={item.id} item={item} compact/>)}</div>
+    </details>
+    <details className="surface collection experience-collection"><summary>Education &amp; certifications <span>({milestones.length})</span></summary>
+      <div className="timeline-list">{milestones.map(item=><TimelineEntry key={item.id} item={item} compact/>)}</div>
+      <a className="text-button" href="#credentials">All credentials</a>
+    </details>
+  </>;
 }
 function ResumesPage() {
-  return <><PageHeading title="Résumés" detail="Technical engineering and climbing-focused versions."/><div className="resume-grid">{resumes.map(r=><article className="surface resume-card" key={r.title}><div className="resume-icon" aria-hidden="true">▤</div><span className="eyebrow">{r.label}</span><h2>{r.title} résumé</h2><p>{r.description}</p><div className="actions"><ExternalLink className="button primary" href={r.file}>View PDF</ExternalLink><a className="button" href={r.file} download>Download ↓</a></div><ResumePreview file={r.file} title={r.title}/></article>)}</div></>;
+  return <><PageHeading title="Résumés" detail="Technical engineering and climbing-focused versions."/><div className="resume-grid">{resumes.map(r=><article className="surface resume-card" key={r.title}><span className="eyebrow">{r.label}</span><h2>{r.title} résumé</h2><p>{r.description}</p><div className="actions"><ExternalLink className="button primary" href={r.file}>View PDF</ExternalLink><a className="button" href={r.file} download>Download</a></div><ResumePreview file={r.file} title={r.title}/></article>)}</div></>;
 }
 function ResumePreview({file,title}: {file:string;title:string}) {
   const [open,O]=useState(false);
@@ -719,8 +832,8 @@ export default function App() {
     <div className="art-background" aria-hidden="true"/>
     <a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();mainRef.current?.focus()}}>Skip to content</a>
     <aside className="sidebar">
-      <a className="brand" href="#overview"><span className="brand-moon" aria-hidden="true">✦</span><span>Tiana Schwarz<small>Personal portfolio</small></span></a>
-      <nav className="nav-links" aria-label="Portfolio sections">{navigation.map(n=><a key={n.id} href={"#"+n.id} aria-current={page===n.id?"page":undefined} className={page===n.id?"active":""}><span className="nav-icon" aria-hidden="true">{n.icon}</span>{n.label}</a>)}</nav>
+      <a className="brand" href="#overview"><span>Tiana Schwarz<small>Personal portfolio</small></span></a>
+      <nav className="nav-links" aria-label="Portfolio sections">{navigation.map(n=><a key={n.id} href={"#"+n.id} aria-current={page===n.id?"page":undefined} className={page===n.id?"active":""}>{n.label}</a>)}</nav>
       <div className="sidebar-bottom"><span className="location"><span className="small-dot"></span>Colorado Springs, CO</span><ContactLinks/></div>
     </aside>
     <div className="main-shell"><main ref={mainRef} tabIndex={-1} id="main-content" className="page-content" key={page}>{content}</main>
