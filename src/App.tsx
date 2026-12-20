@@ -10,6 +10,7 @@ type Project = {
   title: string;
   subtitle: string;
   description: string;
+  details?: string[];
   stack: string[];
   images: string[];
   live?: string;
@@ -49,7 +50,12 @@ const projects: Project[] = [
     title: "Battle of Brawn",
     subtitle: "Competition Operations System",
     description:
-      "React and TypeScript operations hub for Springs Climbing Center's Battle of Brawn competition. Includes finals projection, competition timing, scoring workflows, raffles, staff SOPs, and event operations.",
+      "Competition operations platform developed for a 300+ competitor climbing event.",
+    details: [
+      "Implemented IFSC-style finals scoring, ranking and tie-break logic, with projector-safe standings and a drift-resistant competition timer.",
+      "Processed Google Forms/Sheets qualifier data with Python to validate entries, calculate category rankings, and publish results.",
+      "Integrated CSV raffle workflows, PowerShell drawer reconciliation, and staff SOPs into a centralized React/TypeScript interface."
+    ],
     stack: ["React", "TypeScript", "PowerShell", "Python", "GitHub Pages"],
     images: [
       assetPath("/images/brawn-preview1.png"),
@@ -67,10 +73,15 @@ const projects: Project[] = [
     title: "Bubby's Wayback Machine",
     subtitle: "GameRant Article Archive",
     description:
-      "A client-focused digital archive developed to preserve and organize 282 published GameRant articles, featuring searchable content, filtering, archived source copies, HTML downloads, and print-ready exports.",
+      "Searchable archival application preserving 282 published GameRant articles.",
+    details: [
+      "Separated the React frontend from persistent HTML snapshots in Cloudflare R2 object storage to decouple presentation from archival data.",
+      "Implemented URL normalization and deterministic original-URL-to-filename mapping for reliable retrieval of preserved articles.",
+      "Built metadata search, filters, HTML downloads, and print-ready exports; configured cross-origin read access without embedding storage write credentials."
+    ],
     stack: [
       "React",
-      "TypeScript",
+      "JavaScript",
       "Cloudflare R2",
       "GitHub Pages",
       "HTML",
@@ -91,7 +102,12 @@ const projects: Project[] = [
     title: "A.R.E.S.",
     subtitle: "Off-Planet IMU Wearable Research",
     description:
-      "The A.R.E.S. Project explored wearable inertial measurement units (IMUs) for tracking human movement and evaluating skeletal loading during off-planet operations. Our team built and tested a multi-sensor Arduino system and used MATLAB for motion analysis. We presented the research at the Colorado Space Grant Consortium and received an award recognizing the project.",
+      "Undergraduate embedded-systems research evaluating wearable inertial sensing for astronaut motion and off-planet loading.",
+    details: [
+      "Led a three-person research team developing an Arduino-based multi-IMU prototype to capture acceleration and angular velocity.",
+      "Integrated I2C/SPI sensor communications and onboard microSD data logging; processed measurements in MATLAB for kinematic analysis.",
+      "Co-authored and presented the research at the 2022 Colorado Space Grant Consortium symposium, earning Best Design."
+    ],
     stack: [
       "Arduino",
       "C++",
@@ -114,7 +130,12 @@ const projects: Project[] = [
   title: "TRON Telemetry",
   subtitle: "Portable Windows Desktop Monitoring Dashboard",
   description:
-     "A client-focused, downloadable Rainmeter dashboard developed to monitor and visualize Windows system performance. Built with PowerShell and native Windows performance counters, it features real-time CPU, GPU, and RAM telemetry, live utilization graphs, and hardware specifications. Interactive hover tooltips explain technical metrics, while customizable character overlays and interface elements reflect the client's preferences. The project and its source code are publicly available for download and customization.",
+     "Modular Windows telemetry dashboard with independently loadable Rainmeter skins.",
+    details: [
+      "Collected GPU engine utilization and memory data through native Windows performance counters and PowerShell; queried RAM hardware attributes through CIM/WMI.",
+      "Visualized CPU, GPU, and RAM utilization histories, hardware specifications, and contextual metric explanations in interactive desktop panels.",
+      "Packaged independent standard/compact configurations and local resources for distribution; documented counter availability and hardware compatibility limitations."
+    ],
   stack: [
     "Rainmeter",
     "PowerShell",
@@ -140,7 +161,12 @@ const projects: Project[] = [
     title: "The Ti Times",
     subtitle: "Automated Digital Newspaper",
     description:
-      "A personalized daily briefing for cybersecurity, space and technology, career research, climbing, and learning. Python collectors and GitHub Actions refresh public feeds twice daily. Supabase and Google OAuth support account-owned reading lists, learning progress, and optional Calendar and Tasks integrations.",
+      "Automated, personalized briefing platform combining public data aggregation with an authenticated workspace.",
+    details: [
+      "Built scheduled Python collectors to ingest RSS and public APIs, filter and rank source records, and publish dated JSON editions through GitHub Actions twice daily.",
+      "Developed a React/Vite interface with searchable briefings, ranked job listings, interactive learning modules, and route visualization.",
+      "Integrated Supabase Auth, Google OAuth, PostgreSQL row-level ownership policies, and Edge Functions; separated public feeds from private account records and optional Calendar/Tasks access."
+    ],
     stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
     images: [
       assetPath("/images/thumbnail-ti-times.webp"),
@@ -159,7 +185,12 @@ const projects: Project[] = [
     title: "The Solafliy Times",
     subtitle: "Personalized Engineering & Learning Newspaper",
     description:
-      "A companion digital newspaper focused on electrical engineering, digital signal processing, chess, speedcubing, quantitative finance, and career development. It shares an automated content pipeline and account-backed workspace with The Ti Times, and adds interactive learning tools and original browser-based games.",
+      "Engineering-oriented briefing and learning application with personalized research, career, and productivity tools.",
+    details: [
+      "Implemented a twice-daily Python/RSS/API collection pipeline with categorized research digests, source provenance, and ranked engineering job leads.",
+      "Built interactive DSP learning visualizations, speedcubing algorithm tools, and browser-based games using React and JavaScript.",
+      "Integrated a Supabase/PostgreSQL account workspace with Google OAuth, row-level ownership policies, saved reading, learning progress, and an account-backed game leaderboard."
+    ],
     stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
     images: [
       assetPath("/images/thumbnail-solafliy-times.webp"),
@@ -178,9 +209,14 @@ const projects: Project[] = [
     title: "Technical Portfolio",
     subtitle: "Personal Portfolio Website",
     description:
-      "A responsive React and TypeScript portfolio bringing technical projects, experience, research, credentials, and climbing community work into one place. Published through GitHub Pages with automated build and deployment.",
+      "Responsive technical portfolio with a compact, recruiter-oriented information architecture.",
+    details: [
+      "Implemented hash-based navigation, reusable React components, typed project records, and searchable project and credential views.",
+      "Reduced information density through expandable experience records, lazy-loaded thumbnail galleries, and on-demand résumé previews.",
+      "Deployed version-controlled React/TypeScript builds through GitHub Actions and GitHub Pages, with responsive CSS and keyboard-accessible gallery controls."
+    ],
     stack: ["React", "TypeScript", "CSS", "GitHub Actions", "GitHub Pages"],
-    images: [assetPath("/images/thumbnail-portfolio.webp")],
+    images: [assetPath("/images/thumbnail-portfolio-redesign.webp")],
     screenshot: true,
     live: "https://track001.github.io/tiana-schwarz-portfolio/",
     github: "https://github.com/track001/tiana-schwarz-portfolio",
@@ -229,18 +265,21 @@ const timeline: TimelineItem[] = [
     title: "MRT-C Mission Analyst",
     location: "Colorado Springs, CO",
     summary:
-      "Cyber mission analyst supporting the U.S. Department of Defense (DoD), specifically Combat Forces Command (CFC), through cyber mission assurance, cyber terrain assessments, and operational risk analysis.",
+      "Conduct Mission Relevant Terrain–Cyber (MRT-C) analysis supporting U.S. Space Force mission assurance and operational cyber risk decisions.",
     details: [
-      "Analyze mission-relevant cyber terrain, system dependencies, vulnerabilities, and Key Terrain–Cyber supporting USSF mission systems.",
-      "Support mission decomposition through Mission Thread Engineering (MEngT) and develop technical analysis supporting Operational Risk Assessments (ORAs), Asset Defense Plans (ADPs), and MRT-C mission data.",
-      "Support cross-team Quality Assurance (QA) reviews to improve the consistency, technical accuracy, and documentation quality of mission deliverables.",
+      "Map mission threads, system and network dependencies, and mission-relevant cyber terrain to establish how cyber degradation could affect mission execution.",
+      "Assess vulnerabilities, cybersecurity deficiencies, and defensive capabilities to support identification of Key Terrain–Cyber and mission-focused risk decisions.",
+      "Develop technical findings for Operational Risk Assessments (ORAs), Asset Defense Plans (ADPs), and mission data products; translate system-level findings into actionable context for mission owners and cybersecurity stakeholders.",
+      "Conduct cross-team quality assurance reviews to improve technical accuracy, consistency, and clarity of mission deliverables.",
     ],
     tags: [
       "TS/SCI Clearance",
-      "Mission Analysis",
+      "MRT-C",
+      "Mission Thread Analysis",
+      "Cyber Risk Assessment",
       "ORA / ADP",
       "MADSS",
-      "Mission Dependencies",
+      "Quality Assurance",
     ],
     type: "work",
   },
@@ -255,22 +294,25 @@ const timeline: TimelineItem[] = [
   },
   {
     id: "nlogic",
-    date: "2024 — 2026",
+    date: "JAN 2024 – OCT 2025",
     organization: "NLOGIC / KBR",
-    title: "Sustainment Cyber Test & Evaluation Engineer",
+    title: "Sustainment Cyber Test Engineer",
     location: "Colorado Springs, CO",
     summary:
-      "Cybersecurity test and evaluation supporting DoD MILSATCOM (Military Satellite Communications) systems, which provide secure, resilient satellite connectivity for military operations when terrestrial networks are unavailable or insufficient.",
+      "Planned and executed sustainment cybersecurity test and evaluation (T&E) for DoD military satellite communications (MILSATCOM) systems.",
     details: [
-      "Supported cybersecurity testing, system verification, technical documentation, and test execution.",
-      "Built repeatable technical procedures and worked in mission-focused test environments.",
+      "Evaluated security controls, system configurations, DISA STIG requirements, and vulnerability assessment evidence using ACAS and DISA tooling in support of RMF objectives.",
+      "Authored detailed test procedures (DTPs), SOPs, test reports, and compliance documentation to establish requirements traceability and communicate findings to engineering and government stakeholders.",
+      "Automated compliance data collection and reporting with PowerShell and DISA tooling to improve repeatability and traceability while reducing manual analysis.",
     ],
     tags: [
       "SECRET Clearance",
-      "Powershell Scripts",
-      "Sustainment",
-      "STIGS",
+      "PowerShell",
+      "Cyber T&E",
+      "RMF",
+      "DISA STIGs",
       "ACAS",
+      "Requirements Traceability",
     ],
     type: "work",
   },
@@ -282,6 +324,20 @@ const timeline: TimelineItem[] = [
     summary: "Earned CompTIA Security+ certification.",
     tags: ["DoD IAT Level 2"],
     type: "certification",
+  },
+  {
+    id: "orchard",
+    date: "MAY 2023 – JAN 2024",
+    organization: "ORCHARD ALLIANCE",
+    title: "Systems Migration Intern",
+    location: "Colorado Springs, CO",
+    summary: "Supported migration of legacy financial systems to cloud infrastructure, bridging technical implementation and business requirements.",
+    details: [
+      "Performed data mapping with SQL and Python and coordinated migration activities across development and business teams.",
+      "Authored process flows, user stories, technical documentation, and user acceptance testing (UAT) procedures to translate business requirements into testable system requirements.",
+    ],
+    tags: ["SQL", "Python", "Data Mapping", "Cloud Migration", "UAT", "Requirements Traceability"],
+    type: "work",
   },
   {
     id: "uccs",
@@ -466,8 +522,8 @@ function getPage(): Page {
 type Gallery = { title: string; images: string[]; project?: Project };
 const imagePaths = (files?: string[]) => (files || []).map(file => assetPath("/images/" + file));
 const briefRoles = [
-  {title:"MRT-C Mission Analyst",org:"Pacific Technologies & Solutions",dates:"Aug 2026 – Present",summary:"Cyber mission assurance, operational risk analysis, and mission dependencies."},
-  {title:"Sustainment Cyber Test Engineer",org:"nLogic / KBR",dates:"Prior role",summary:"Cybersecurity test and evaluation, systems verification, and technical documentation."}
+  {title:"MRT-C Mission Analyst",org:"Pacific Technologies & Solutions",dates:"Aug 2026 – Present",summary:"Mission thread and cyber terrain analysis, system dependency mapping, and operational cyber risk assessment (ORA/ADP)."},
+  {title:"Sustainment Cyber Test Engineer",org:"nLogic / KBR",dates:"Jan 2024 – Oct 2025",summary:"MILSATCOM cyber T&E, RMF and DISA STIG compliance, vulnerability assessment, and PowerShell automation."}
 ];
 
 function ExternalLink({href, children, className = ""}: {href: string; children: React.ReactNode; className?: string}) {
@@ -509,7 +565,7 @@ function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
   return <dialog ref={ref} className="gallery-dialog" aria-labelledby="gallery-title" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}} onKeyDown={e=>{if(count>1 && e.key==="ArrowLeft"){e.preventDefault();step(-1)} if(count>1 && e.key==="ArrowRight"){e.preventDefault();step(1)}}}>
     <div className="dialog-inner">
       <header className="dialog-heading"><div><div className="eyebrow">{p ? p.category : "Photo gallery"}</div><h2 id="gallery-title">{gallery.title}</h2>{p && <p>{p.subtitle}</p>}</div><button className="close-button" type="button" aria-label="Close details" onClick={onClose}>×</button></header>
-      {p && <div className="dialog-details">{p.description && <p>{p.description}</p>}{p.planned && <p>Planned project.</p>}{p.stack.length>0 && <Tags items={p.stack}/>}<div className="actions">{p.live && <ExternalLink className="button primary" href={p.live}>Open project</ExternalLink>}{p.github && <ExternalLink className="button" href={p.github}>Source code</ExternalLink>}</div></div>}
+      {p && <div className="dialog-details">{p.description && <p>{p.description}</p>}{p.details?.length ? <ul className="project-details-list">{p.details.map(detail=><li key={detail}>{detail}</li>)}</ul> : null}{p.planned && <p>Planned project.</p>}{p.stack.length>0 && <Tags items={p.stack}/>}<div className="actions">{p.live && <ExternalLink className="button primary" href={p.live}>Open project</ExternalLink>}{p.github && <ExternalLink className="button" href={p.github}>Source code</ExternalLink>}</div></div>}
       {count>0 && <div className="gallery">
         <div className="gallery-image"><img src={gallery.images[index]} alt={gallery.title+" preview "+(index+1)+" of "+count}/></div>
         <div className="gallery-controls">
@@ -567,7 +623,7 @@ function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
 }
 function ProjectsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
   const [search,S]=useState("");
-  const filtered=projects.filter(p=>[p.title,p.category,p.subtitle,p.description,...p.stack].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
+  const filtered=projects.filter(p=>[p.title,p.category,p.subtitle,p.description,...(p.details || []),...p.stack].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
   return <><PageHeading title="Projects" detail="Software, research, competition systems, archives, and personal experiments."/><div className="toolbar"><label className="search"><span>Search projects</span><input value={search} onChange={e=>S(e.target.value)} placeholder="Search by project or technology"/></label><span className="results">{filtered.length} projects</span></div><div className="project-grid">{filtered.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen}/>)}</div>{filtered.length===0 && <p className="empty">No matching projects.</p>}</>;
 }
 function ExperiencePage() {

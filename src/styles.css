@@ -224,6 +224,9 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 .close-button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#e7998308;color:var(--ink);font-size:23px;font-weight:400;flex:none;line-height:1}
 .close-button:hover{background:#e7998325;border-color:var(--accent)}
 .dialog-details p{font-size:14px;line-height:1.65}
+.project-details-list{font-size:13px;line-height:1.55;color:var(--sub);padding-left:19px;margin:9px 0 13px}
+.project-details-list li+li{margin-top:6px}
+.project-details-list li::marker{color:var(--accent-strong)}
 .dialog-details .actions{margin-top:12px}
 .gallery{margin-top:17px}
 .gallery-image{border:1px solid var(--line);border-radius:7px;background:#100d14;display:grid;place-items:center;overflow:hidden}
