@@ -140,12 +140,14 @@ const projects: Project[] = [
     "WMI/CIM",
   ],
   images: [
+    assetPath("/images/thumbnail-tron.webp"),
     assetPath("/images/version7.png"),
     assetPath("/images/CPU-preview.png"),
     assetPath("/images/GPU-preview.png"),
     assetPath("/images/RAM-preview.png"),
     assetPath("/images/GPUinfo.png"),
   ],
+  screenshot: true,
   github: "https://github.com/track001/TRON-Telemetry",
 },
 
@@ -157,7 +159,13 @@ const projects: Project[] = [
     description:
       "A personalized daily briefing for cybersecurity, space and technology, career research, climbing, and learning. Python collectors and GitHub Actions refresh public feeds twice daily. Supabase and Google OAuth support account-owned reading lists, learning progress, and optional Calendar and Tasks integrations.",
     stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
-    images: [assetPath("/images/thumbnail-ti-times.webp")],
+    images: [
+      assetPath("/images/thumbnail-ti-times.webp"),
+      assetPath("/images/thumbnail-ti-times-2.webp"),
+      assetPath("/images/thumbnail-ti-times-3.webp"),
+      assetPath("/images/thumbnail-ti-times-4.webp"),
+      assetPath("/images/thumbnail-ti-times-5.webp"),
+    ],
     screenshot: true,
     live: "https://track001.github.io/The-Ti-Times/",
     github: "https://github.com/track001/The-Ti-Times",
@@ -170,7 +178,13 @@ const projects: Project[] = [
     description:
       "A companion digital newspaper focused on electrical engineering, digital signal processing, chess, speedcubing, quantitative finance, and career development. It shares an automated content pipeline and account-backed workspace with The Ti Times, and adds interactive learning tools and original browser-based games.",
     stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
-    images: [assetPath("/images/thumbnail-solafliy-times.webp")],
+    images: [
+      assetPath("/images/thumbnail-solafliy-times.webp"),
+      assetPath("/images/thumbnail-solafliy-times-1.webp"),
+      assetPath("/images/thumbnail-solafliy-times-2.webp"),
+      assetPath("/images/thumbnail-solafliy-times-3.webp"),
+      assetPath("/images/thumbnail-solafliy-times-4.webp"),
+    ],
     screenshot: true,
     live: "https://track001.github.io/The-Solafliy-Times/",
     github: "https://github.com/track001/The-Solafliy-Times",
@@ -742,6 +756,9 @@ export default function App() {
           .project-screenshot.project-image-wrap { height:auto; aspect-ratio:16 / 10; background:#0d0b0a; }
           .project-screenshot .project-image { object-fit:contain; filter:none; }
           .project-card:hover .project-screenshot .project-image { transform:none; filter:none; }
+          .project-screenshot .carousel-arrow { opacity:1; }
+          .project-image-wrap:focus-within .carousel-arrow { opacity:1; }
+          .project-screenshot .carousel-arrow:focus-visible, .project-screenshot .carousel-dot:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
           .project-text-only { display:flex; flex-direction:column; }
           .project-text-only .project-body { display:flex; flex:1; flex-direction:column; }
           .project-text-only .project-meta { font-size:10px; }
@@ -945,7 +962,7 @@ export default function App() {
           <div className="hero-photo-wrap">
             <img
               className="hero-photo"
-              src={assetPath("/images/ti-portrait.png")}
+              src={assetPath("/images/ti-portrait.webp")}
               alt="Tiana Schwarz"
             />
 
