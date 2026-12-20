@@ -322,3 +322,12 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 }
 @media(max-width:350px){.nav-icon{display:none}.nav-links a{font-size:11px}.hero-panel{grid-template-columns:minmax(0,1fr) 55px;padding:17px 13px}.moon-frame{width:54px}.hero-panel h1{font-size:28px}.project-main{grid-template-columns:60px minmax(0,1fr) 10px}.project-thumb{height:48px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Date metadata, visible before expanding a record. */
+.record-heading{min-width:0;flex:1}
+.record-row summary.dated-summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:16px}
+.record-date{font-size:12px;font-weight:600;color:var(--accent);text-align:right;line-height:1.4;max-width:220px}
+.monet-note{font-size:12px;line-height:1.55;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:8px!important;margin-bottom:8px!important}
+.monet-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.timeline-links{margin:8px 0 4px;flex-wrap:wrap}
+@media(max-width:650px){.record-row summary.dated-summary{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}.dated-summary .record-heading{grid-column:1;grid-row:1}.dated-summary .record-date{grid-column:1;grid-row:2;text-align:left;max-width:none}.dated-summary .record-plus{grid-column:2;grid-row:1 / span 2}}
