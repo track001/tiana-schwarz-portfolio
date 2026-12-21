@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Tiana Schwarz celestial TS monogram">
+  <title>Tiana Schwarz celestial TS monogram</title>
+  <defs>
+    <linearGradient id="rose" x1="0" y1="10" x2="0" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff0df"/>
+      <stop offset=".58" stop-color="#f4cdb8"/>
+      <stop offset="1" stop-color="#e6a58e"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" transform="rotate(-35 32 32)">
+    <ellipse cx="32" cy="32" rx="28.3" ry="12.5" stroke="#aa484f" opacity=".19" stroke-width="5.5"/>
+    <ellipse cx="32" cy="32" rx="28.3" ry="12.5" stroke="#e7a88e" opacity=".74" stroke-width="1.9"/>
+  </g>
+  <g fill="url(#rose)" stroke="#652e36" stroke-width="2.9" stroke-linejoin="round" paint-order="stroke fill">
+    <path d="M12.25 50.6V47.58H16.01V16.7H8.24V22.6H5.64V13.27H33.76V22.6H31.19V16.7H23.36V47.58H27.14V50.6Z"/>
+    <path d="M33.9 48.8V39.95H36.31Q36.87 44.15 38.92 46.23Q40.97 48.3 44.6 48.3Q47.54 48.3 49.08 46.83Q50.62 45.35 50.62 42.5Q50.62 40.25 49.58 39Q48.53 37.75 45.26 36.67L41.01 35.3Q36.85 33.9 35.16 31.41Q33.46 28.93 33.46 24.32Q33.46 18.77 36.27 15.69Q39.07 12.6 44.12 12.6Q46.61 12.6 49.3 13.15Q51.99 13.7 54.88 14.8V23.05H52.46Q51.91 19.2 50.05 17.41Q48.19 15.62 44.75 15.62Q41.94 15.62 40.5 16.91Q39.07 18.2 39.07 20.75Q39.07 23.07 40.06 24.29Q41.05 25.5 44.9 26.8L49.16 28.18Q53.11 29.48 54.89 32.23Q56.66 34.98 56.66 39.8Q56.66 45.45 53.7 48.39Q50.74 51.33 44.98 51.33Q42.2 51.33 39.47 50.7Q36.73 50.08 33.9 48.8Z"/>
+  </g>
+  <path d="M53 3 55 9 61 11 55 13 53 19 51 13 45 11 51 9Z" fill="#f6c0ab" stroke="#813c46" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>
