@@ -371,3 +371,7 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:640px){.nav-links a{padding:7px 9px}.project-main{grid-template-columns:82px minmax(0,1fr)}.project-card.compact .project-main{grid-template-columns:62px minmax(0,1fr)}.experience-collection{padding:13px 14px}.experience-collection .timeline-compact{grid-template-columns:1fr;gap:7px}.timeline-entry.surface{padding:14px 16px}}
 @media(max-width:350px){.project-main{grid-template-columns:60px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.art-background::after{animation:none}}
+
+/* Preserve the original crescent frame, with a tighter CSS-only crop for the opt-in portrait. */
+.portrait-preview-crop{position:absolute;inset:0;display:block;overflow:hidden;border-radius:50%;border:1px solid #e6b28b59;box-shadow:0 4px 18px #160c16a8;box-sizing:border-box}
+.moon-frame .portrait-preview-crop img{position:absolute;width:165%;max-width:none;height:auto;aspect-ratio:auto;left:-32.5%;top:-75%;border:0;border-radius:0;box-shadow:none}
