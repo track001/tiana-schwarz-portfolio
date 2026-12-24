@@ -391,3 +391,34 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 .passion-preview span{display:block;padding:9px 12px;color:var(--accent-strong);border-top:1px solid var(--line);font-size:12px;text-align:center}
 @media(max-width:950px){.passion-feature{grid-template-columns:minmax(0,1fr);gap:15px}.passion-preview{max-width:540px;width:100%;justify-self:center}}
 @media(max-width:640px){.passion-feature{padding:16px}.passion-copy>p{font-size:13px}.passion-highlights{gap:8px}.passion-feature .actions{gap:7px}}
+
+/* Searchable project, credential, and publication catalogs */
+.catalog-filters.surface{padding:15px 16px;margin-bottom:20px;background:rgba(28,21,28,.93);border:1px solid var(--line)}
+.catalog-filter-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.catalog-filter-grid label{min-width:0;display:flex;flex-direction:column;gap:6px}
+.catalog-filter-grid label>span{color:var(--sub);font-size:11px;font-weight:650}
+.catalog-filter-grid input,.catalog-filter-grid select{box-sizing:border-box;width:100%;min-width:0;height:42px;color:var(--ink);background:rgba(19,14,20,.88);border:1px solid var(--line);border-radius:7px;padding:9px 10px;font:inherit;font-size:12px}
+.catalog-filter-grid input::placeholder{color:var(--muted)}
+.catalog-filter-grid select{padding-right:18px;text-overflow:ellipsis}
+.catalog-filter-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:22px;margin-top:10px;color:var(--muted);font-size:12px}
+.catalog-filter-footer button{min-height:32px;padding:4px 2px}
+.brand-mark{flex:0 0 auto;display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid #c6a69f40;border-radius:10px;overflow:hidden;background:linear-gradient(145deg,#eab5a31f,#b9a3ca16);color:#f2cabb;font:600 12px/1.1 Inter,"Segoe UI",sans-serif;letter-spacing:.025em;text-align:center;box-sizing:border-box}
+.brand-mark.has-logo{background:#f4eee8;padding:4px}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px}
+.record-heading{display:flex;align-items:center;gap:12px}
+.record-heading-text{min-width:0}
+.project-title-line{display:flex;align-items:center;gap:7px;margin:5px 0 6px}
+.project-title-line h3{margin:0;min-width:0}
+.project-title-line .brand-mark{width:27px;height:27px;border-radius:6px;font-size:9px;padding:2px}
+.project-thumb.placeholder .large-mark{width:56px;height:56px;border-radius:12px;font-size:18px}
+.project-overline{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap}
+.featured-label{font-size:9px;color:#f6d2a7;font-weight:650;letter-spacing:.025em;line-height:1.2}
+.project-date{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:5px}
+.project-card.is-featured{border-color:#bd9668b5;background:linear-gradient(145deg,rgba(115,72,45,.25),rgba(31,22,29,.98) 65%);box-shadow:0 0 0 1px #d2a97319,0 0 17px #e0a35c1f}
+.project-card.is-featured:hover,.project-card.is-featured:focus-within{border-color:#f1c78c;box-shadow:0 0 0 1px #f1c78c33,0 0 24px #e7af6240;background:linear-gradient(145deg,rgba(137,86,52,.35),rgba(38,25,31,.98) 70%)}
+.project-card.is-featured .project-category{color:#edc6a5}
+.project-card .project-main{min-height:138px}
+.project-card.compact .project-main{min-height:104px}
+@media(max-width:1150px){.catalog-filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.catalog-filter-grid .catalog-search{grid-column:1/-1}}
+@media(max-width:640px){.catalog-filters.surface{padding:12px;margin-bottom:15px}.catalog-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-filter-grid input,.catalog-filter-grid select{height:44px;font-size:16px}.catalog-filter-grid select{font-size:16px}.record-heading{gap:9px}.record-heading .brand-mark{width:36px;height:36px;font-size:10px}.dated-summary .record-date{margin-left:45px;white-space:normal}.project-card .project-main{min-height:125px}.project-card.compact .project-main{min-height:86px}}
+@media(max-width:350px){.catalog-filter-grid{grid-template-columns:minmax(0,1fr)}.record-heading .brand-mark{width:31px;height:31px}.dated-summary .record-date{margin-left:40px}}

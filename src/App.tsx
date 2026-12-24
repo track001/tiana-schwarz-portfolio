@@ -11,6 +11,8 @@ function Portrait() {
 }
 
 
+type BrandMark = {initials:string;file?:string};
+
 type Project = {
   number: string;
   category: string;
@@ -23,6 +25,11 @@ type Project = {
   live?: string;
   github?: string;
   planned?: boolean;
+  featured?: boolean;
+  sortDate?: string;
+  dateLabel?: string;
+  field?: string;
+  mark?: BrandMark;
   screenshot?: boolean;
   inspiration?: { label: string; url: string; context: string };
 };
@@ -57,6 +64,7 @@ type TimelineItem = {
 const projects: Project[] = [
   {
     number: "01",
+    featured: true, sortDate: "2025-10-19", dateLabel: "Oct 2025 · initial development", field: "Competition & operations", mark: {file:"scc-icon.png",initials:"SCC"},
     category: "COMPETITION OPERATIONS",
     title: "Battle of Brawn",
     subtitle: "Competition Operations System",
@@ -80,6 +88,7 @@ const projects: Project[] = [
   },
   {
     number: "02",
+    sortDate: "2026-09-11", dateLabel: "Sep 2026 · repository created", field: "Software & web", mark: {initials:"BW"},
     category: "DIGITAL ARCHIVE",
     title: "Bubby's Wayback Machine",
     subtitle: "GameRant Article Archive",
@@ -109,6 +118,7 @@ const projects: Project[] = [
   },
   {
     number: "03",
+    featured: true, sortDate: "2022-05-02", dateLabel: "May 2022 · research feature", field: "Embedded systems & research", mark: {initials:"AR"},
     category: "EMBEDDED SYSTEMS / SPACE RESEARCH",
     title: "A.R.E.S.",
     subtitle: "Off-Planet IMU Wearable Research",
@@ -137,6 +147,7 @@ const projects: Project[] = [
  
 {
   number: "04",
+    sortDate: "2026-10-23", dateLabel: "Oct 2026 · repository created", field: "Systems & automation", mark: {initials:"TT"},
   category: "SYSTEM MONITORING / AUTOMATION",
   title: "TRON Telemetry",
   subtitle: "Portable Windows Desktop Monitoring Dashboard",
@@ -168,6 +179,7 @@ const projects: Project[] = [
 
   {
     number: "05",
+    featured: true, sortDate: "2026-10-23", dateLabel: "Oct 2026 · repository created", field: "Software & web", mark: {file:"ti-times-icon.png",initials:"Ti"},
     category: "FULL-STACK WEB APPLICATION · PASSION PROJECT",
     title: "The Ti Times",
     subtitle: "Digital Newspapers · News, Learning, & Productivity",
@@ -196,6 +208,7 @@ const projects: Project[] = [
   },
   {
     number: "06",
+    featured: true, sortDate: "2026-12-15", dateLabel: "Dec 2026 · repository created", field: "Software & web", mark: {file:"solafliy-icon.png",initials:"ST"},
     category: "FULL-STACK WEB APPLICATION",
     title: "The Solafliy Times",
     subtitle: "Personalized Engineering & Learning Newspaper",
@@ -220,6 +233,7 @@ const projects: Project[] = [
   },
   {
     number: "07",
+    sortDate: "2026-09-16", dateLabel: "Sep 2026 · repository created", field: "Software & web", mark: {file:"portfolio-icon.svg",initials:"TS"},
     category: "FRONTEND DEVELOPMENT",
     title: "Technical Portfolio",
     subtitle: "Personal Portfolio Website",
@@ -238,6 +252,7 @@ const projects: Project[] = [
   },
   {
     number: "08",
+    field: "Embedded systems & research", mark: {initials:"XI"},
     category: "EMBEDDED SYSTEMS / OPERATING SYSTEMS",
     title: "XTE-Ink OS",
     subtitle: "Custom e-reader operating system",
@@ -245,6 +260,27 @@ const projects: Project[] = [
     stack: [],
     images: [],
     planned: true,
+  },
+  {
+    number: "09",
+    category: "STAFF OPERATIONS / SOFTWARE ENGINEERING",
+    title: "SCC SOP Hub",
+    subtitle: "Springs Climbing Center · Operations & staff resources",
+    featured: true,
+    sortDate: "2025-10-19",
+    dateLabel: "Oct 2025 · initial development",
+    field: "Competition & operations",
+    mark: {file:"scc-icon.png",initials:"SCC"},
+    description: "A centralized operations and training hub for Springs Climbing Center, developed alongside the Battle of Brawn competition tools.",
+    details: [
+      "Organizes onboarding, staff references, operational procedures, and resource search into a single browser-based interface.",
+      "Integrates front-desk reconciliation, competition tools, and troubleshooting resources to reduce repetitive manual workflows.",
+      "Built as part of the shared SCC Operations & Competition platform, with ongoing improvements informed by staff workflows."
+    ],
+    stack: ["React", "TypeScript", "PowerShell", "Python", "GitHub Pages"],
+    images: [],
+    live: "https://track001.github.io/Battle-of-Brawn-2025-Competition-System/#home",
+    github: "https://github.com/track001/Battle-of-Brawn-2025-Competition-System",
   },
 ];
 
@@ -634,7 +670,7 @@ const navigation: {id: Page; label: string}[] = [
   {id:"climbing",label:"Climbing"},
   {id:"about",label:"About"}
 ];
-const aliases: Record<string, Page> = {top:"overview",work:"projects",certifications:"credentials",associations:"community","featured-organizations":"recognition","climbing-competitions":"climbing"};
+const aliases: Record<string, Page> = {articles: "recognition", top:"overview",work:"projects",certifications:"credentials",associations:"community","featured-organizations":"recognition","climbing-competitions":"climbing"};
 function getPage(): Page {
   const slug = window.location.hash.slice(1).toLowerCase();
   return aliases[slug] || navigation.find(n => n.id === slug)?.id || "overview";
@@ -701,12 +737,16 @@ function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
     </div>
   </dialog>
 }
+function LogoMark({mark, className=""}: {mark:BrandMark;className?:string}) {
+  const [failed,setFailed]=useState(false);
+  return <span className={"brand-mark "+className+(mark.file&&!failed?" has-logo":" monogram")} aria-hidden="true">{mark.file&&!failed ? <img src={assetPath("/images/"+mark.file)} alt="" loading="lazy" onError={()=>setFailed(true)}/> : mark.initials}</span>;
+}
 function ProjectCard({project,onOpen,compact=false}: {project:Project;onOpen:(g:Gallery)=>void;compact?:boolean}) {
   const show=()=>onOpen({title:project.title,images:project.images,project});
-  return <article className={"project-card"+(compact?" compact":"")+(project.planned?" planned":"")}>
+  return <article className={"project-card"+(compact?" compact":"")+(project.planned?" planned":"")+(project.featured?" is-featured":"")}>
     <button type="button" className="project-main" onClick={show} aria-label={"View "+project.title+" details"}>
-      {project.images.length>0 ? <div className="project-thumb"><img src={project.images[0]} alt="" loading="lazy"/></div> : <div className="project-thumb placeholder" aria-hidden="true"/>}
-      <div className="project-copy"><span className="project-category">{project.planned?"Planned":project.category}</span><h3>{project.title}</h3><p>{project.subtitle}</p>{!compact && <span className="project-tech">{project.stack.slice(0,3).join(" · ")}</span>}</div>
+      {project.images.length>0 ? <div className="project-thumb"><img src={project.images[0]} alt="" loading="lazy"/></div> : <div className="project-thumb placeholder" aria-hidden="true"><LogoMark mark={project.mark||{initials:"PR"}} className="large-mark"/></div>}
+      <div className="project-copy"><div className="project-overline"><span className="project-category">{project.planned?"Planned":project.category}</span>{project.featured && <span className="featured-label">Featured</span>}</div><div className="project-title-line">{!!project.images.length && project.mark && <LogoMark mark={project.mark}/>}<h3>{project.title}</h3></div><p>{project.subtitle}</p>{!compact && <><span className="project-tech">{project.stack.slice(0,3).join(" · ")}</span><span className="project-date">{project.dateLabel||"Date not specified"}</span></>}</div>
     </button>
     {!compact && (project.live || project.github || !project.planned) && <div className="project-actions">{project.live && <ExternalLink href={project.live}>Live site</ExternalLink>}{project.github && <ExternalLink href={project.github}>GitHub</ExternalLink>}<button className="text-button" type="button" onClick={show}>{project.images.length? "Details & previews ("+project.images.length+")":"Details"}</button></div>}
   </article>
@@ -773,10 +813,54 @@ function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
     <section className="featured-section"><SectionTitle title="Other selected projects" link="All projects" href="#projects"/><div className="featured-grid">{featured.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen} compact/>)}</div></section>
   </>;
 }
+type CatalogSort = "featured"|"newest"|"oldest"|"az"|"za"|"category";
+type CatalogState = {query:string;category:string;date:string;sort:CatalogSort;kind:string};
+type CatalogEntry<T> = {item:T;title:string;category:string;date?:string;kind?:string;featured?:boolean;keywords:string[]};
+const catalogDefaults = (featured=false):CatalogState=>({query:"",category:"All",date:"All time",sort:featured?"featured":"newest",kind:"All"});
+const catalogDateMatches = (date:string|undefined,filter:string) => {
+  if(filter==="All time")return true;
+  if(filter==="Date not specified")return !date;
+  if(filter==="Last 12 months") { const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-1);return !!date && dateValue(date)>=cutoff.getTime(); }
+  return date?.startsWith(filter)===true;
+};
+function catalogResults<T>(items:CatalogEntry<T>[],state:CatalogState) {
+  const words=state.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const nameSort=(a:CatalogEntry<T>,b:CatalogEntry<T>)=>a.title.localeCompare(b.title,"en",{sensitivity:"base"});
+  return items.filter(e=>(state.category==="All"||e.category===state.category) && (state.kind==="All"||e.kind===state.kind) && catalogDateMatches(e.date,state.date) && words.every(word=>[e.title,e.category,e.kind,e.date,...e.keywords].filter(Boolean).join(" ").toLocaleLowerCase().includes(word))).sort((a,b)=>{
+    if(state.sort==="az")return nameSort(a,b);
+    if(state.sort==="za")return nameSort(b,a);
+    if(state.sort==="category")return a.category.localeCompare(b.category)||nameSort(a,b);
+    if(state.sort==="featured"){
+      if(!!a.featured!==!!b.featured)return a.featured?-1:1;
+      const priority=["The Ti Times","The Solafliy Times","SCC SOP Hub","Battle of Brawn","A.R.E.S."];
+      if(a.featured&&b.featured)return (priority.indexOf(a.title)===-1?99:priority.indexOf(a.title))-(priority.indexOf(b.title)===-1?99:priority.indexOf(b.title))||nameSort(a,b);
+    }
+    if(!a.date||!b.date)return a.date?-1:b.date?1:nameSort(a,b);
+    return (state.sort==="oldest"?a.date.localeCompare(b.date):b.date.localeCompare(a.date))||nameSort(a,b);
+  });
+}
+function CatalogFilters<T>({entries,state,setState,label,categoryLabel="Category",kindLabel,featured=false,count}: {entries:CatalogEntry<T>[];state:CatalogState;setState:(s:CatalogState)=>void;label:string;categoryLabel?:string;kindLabel?:string;featured?:boolean;count:number}) {
+  const options=(values:(string|undefined)[])=>[...new Set(values.filter((v):v is string=>!!v))].sort((a,b)=>a.localeCompare(b));
+  const years=options(entries.map(e=>e.date?.slice(0,4))).reverse();
+  const update=<K extends keyof CatalogState>(key:K,value:CatalogState[K])=>setState({...state,[key]:value});
+  const kinds=options(entries.map(e=>e.kind));
+  const dirty=Object.entries(catalogDefaults(featured)).some(([k,v])=>state[k as keyof CatalogState]!==v);
+  return <section className="catalog-filters surface" aria-label={label+" filters"}>
+    <div className="catalog-filter-grid">
+      <label className="catalog-search"><span>Search {label.toLowerCase()}</span><input type="search" value={state.query} onChange={e=>update("query",e.target.value)} placeholder="Search names, keywords, or details"/></label>
+      <label><span>{categoryLabel}</span><select aria-label={categoryLabel} value={state.category} onChange={e=>update("category",e.target.value)}><option value="All">All categories</option>{options(entries.map(e=>e.category)).map(v=><option key={v}>{v}</option>)}</select></label>
+      {kindLabel && <label><span>{kindLabel}</span><select aria-label={kindLabel} value={state.kind} onChange={e=>update("kind",e.target.value)}><option value="All">{kindLabel==="Issuer"?"All issuers":"All types"}</option>{kinds.map(v=><option key={v}>{v}</option>)}</select></label>}
+      <label><span>Date</span><select aria-label="Date" value={state.date} onChange={e=>update("date",e.target.value)}><option>All time</option><option>Last 12 months</option>{years.map(y=><option key={y}>{y}</option>)}{entries.some(e=>!e.date)&&<option>Date not specified</option>}</select></label>
+      <label><span>Sort by</span><select aria-label="Sort by" value={state.sort} onChange={e=>update("sort",e.target.value as CatalogSort)}>{featured&&<option value="featured">Featured first</option>}<option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="category">Category A–Z</option></select></label>
+    </div>
+    <div className="catalog-filter-footer"><span role="status">{count} of {entries.length} {label.toLowerCase()}</span>{dirty && <button type="button" className="text-button" onClick={()=>setState(catalogDefaults(featured))}>Clear filters</button>}</div>
+  </section>;
+}
 function ProjectsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
-  const [search,S]=useState("");
-  const filtered=projects.filter(p=>[p.title,p.category,p.subtitle,p.description,...(p.details || []),...p.stack].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
-  return <><PageHeading title="Projects" detail="Software, research, competition systems, archives, and personal experiments."/><div className="toolbar"><label className="search"><span>Search projects</span><input value={search} onChange={e=>S(e.target.value)} placeholder="Search by project or technology"/></label><span className="results">{filtered.length} projects</span></div><div className="project-grid">{filtered.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen}/>)}</div>{filtered.length===0 && <p className="empty">No matching projects.</p>}</>;
+  const [state,setState]=useState(()=>catalogDefaults(true));
+  const entries=projects.map(p=>({item:p,title:p.title,category:p.field||p.category,date:p.sortDate,kind:p.featured?"Featured":p.planned?"Planned":"Other projects",featured:p.featured,keywords:[p.category,p.subtitle,p.description,p.dateLabel||"",...(p.details||[]),...p.stack]}));
+  const filtered=catalogResults(entries,state);
+  return <><PageHeading title="Projects" detail="Software, research, competition systems, archives, and personal experiments."/><CatalogFilters entries={entries} state={state} setState={setState} label="Projects" categoryLabel="Job category" kindLabel="Project type" featured count={filtered.length}/><div className="project-grid">{filtered.map(({item:p})=><ProjectCard key={p.title} project={p} onOpen={onOpen}/>)}</div>{filtered.length===0 && <p className="empty">No matching projects. Try clearing the filters.</p>}</>;
 }
 function TimelineEntry({item,compact=false}: {item:TimelineItem;compact?:boolean}) {
   return <article className={"timeline-entry surface"+(compact?" timeline-compact":"")} key={item.id}>
@@ -814,23 +898,50 @@ function ResumePreview({file,title}: {file:string;title:string}) {
   const [open,O]=useState(false);
   return <details className="inline-details" onToggle={e=>O(e.currentTarget.hasAttribute("open"))}><summary>Preview résumé</summary>{open && <iframe className="pdf-preview" src={file+"#toolbar=0&navpanes=0&view=FitH"} title={title+" résumé PDF preview"} loading="lazy"/>}</details>;
 }
-function RecordRow({title,meta,dateLabel,body,children}: {title:string;meta:string;dateLabel?:string;body:string;children?:React.ReactNode}) {
-  return <details className="record-row"><summary className={dateLabel?"dated-summary":undefined}><div className="record-heading"><h2>{title}</h2><p>{meta}</p></div>{dateLabel && <span className="record-date">{dateLabel}</span>}<span className="record-plus" aria-hidden="true">+</span></summary><div className="record-detail"><p>{body}</p>{children}</div></details>;
+function RecordRow({title,meta,dateLabel,body,children,mark}: {title:string;meta:string;dateLabel?:string;body:string;children?:React.ReactNode;mark?:BrandMark}) {
+  return <details className="record-row"><summary className={dateLabel?"dated-summary":undefined}><div className="record-heading">{mark&&<LogoMark mark={mark}/>}<div className="record-heading-text"><h2>{title}</h2><p>{meta}</p></div></div>{dateLabel && <span className="record-date">{dateLabel}</span>}<span className="record-plus" aria-hidden="true">+</span></summary><div className="record-detail"><p>{body}</p>{children}</div></details>;
 }
 function Filters({search,setSearch,time,setTime,category,setCategory,categories}: {search:string;setSearch:(s:string)=>void;time:Timeframe;setTime:(t:Timeframe)=>void;category?:string;setCategory?:(s:string)=>void;categories?:string[]}) {
   return <div className="toolbar"><label className="search"><span>Search entries</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search entries"/></label>{categories && <label className="select-field"><span>Category</span><select value={category} onChange={e=>setCategory?.(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>}<label className="select-field"><span>Timeframe</span><select value={time} onChange={e=>setTime(e.target.value as Timeframe)}><option>All Time</option><option>Last 12 Months</option></select></label></div>;
 }
 const matches = (query:string, ...fields:(string|undefined)[]) => fields.join(" ").toLowerCase().includes(query.trim().toLowerCase());
-function CredentialsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
-  const [search,S]=useState(""); const [time,T]=useState<Timeframe>("All Time");
-  const items=newestFirst(recentOnly(credentials,time)).filter(c=>matches(search,c.title,c.issuer,c.detail,c.date));
-  return <><PageHeading title="Credentials" detail="Cybersecurity, coaching, routesetting, and ongoing professional development."/><Filters search={search} setSearch={S} time={time} setTime={T}/><div className="record-list">{items.map(c=><RecordRow key={c.title} title={c.title} meta={[c.issuer,c.validity].filter(Boolean).join(" · ")} dateLabel={c.date} body={c.detail}><PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching credentials.</p>}</>;
+function credentialCategory(c:Credential) {
+  if(c.issuer==="CompTIA"||c.issuer==="Telstra / Forage")return "Cybersecurity";
+  if(c.title.includes("Routesetting")||c.title.includes("Routesetter"))return "Routesetting";
+  if(c.issuer==="USA Climbing")return "Coaching";
+  if(c.issuer==="National CPR Foundation")return "Health & safety";
+  return "Design & technical tools";
 }
-const recognitionCategories=["All","Writing & Media","Academic Honors","Climbing & Athletics"];
+// CompTIA and SketchUp marks are sourced from https://github.com/simple-icons/simple-icons.
+function organizationMark(source:string):BrandMark {
+  const marks:[string,BrandMark][]=[
+    ["USA Climbing",{initials:"USAC",file:"usaclimbing-logo.png"}],["USAC Database",{initials:"USAC",file:"usaclimbing-logo.png"}],
+    ["The Impact Driver",{initials:"ID",file:"impactdriver.png"}],["Climbing Business Journal",{initials:"CBJ",file:"climbingbusinessjournal.png"}],
+    ["The Scribe",{initials:"SC",file:"the-scribe.png"}],["The Denver Post",{initials:"DP",file:"denverpost.png"}],
+    ["Climbing Magazine",{initials:"CM",file:"climbing-magazine.png"}],["Colorado Space Grant Consortium",{initials:"CSG",file:"csgc.jpeg"}],
+    ["CompTIA",{initials:"CT",file:"comptia-icon.svg"}],["National CPR Foundation",{initials:"CPR"}],["Telstra / Forage",{initials:"TF"}],["SketchUp",{initials:"SU",file:"sketchup-icon.svg"}],
+    ["UCCS",{initials:"UCCS"}],["CHSAA",{initials:"CHS"}],["American Mock Trial Association",{initials:"AMTA"}],
+    ["Reinvented Magazine",{initials:"RM"}],["SkyView Academy",{initials:"SA"}],["Vail Daily",{initials:"VD"}],["Athletic.net",{initials:"AN"}],
+    ["MileSplit Colorado",{initials:"MS"}],["Colorado Preps",{initials:"CP"}],["Colorado Community Media",{initials:"CCM"}]
+  ];
+  return marks.find(([key])=>source.startsWith(key))?.[1]||{initials:source.split(/\s+/).slice(0,3).map(w=>w[0]).join("").toUpperCase()};
+}
+function CredentialsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  const [state,setState]=useState(()=>catalogDefaults());
+  const entries=credentials.map(c=>({item:c,title:c.title,category:credentialCategory(c),date:c.sortDate,kind:c.issuer,keywords:[c.issuer,c.detail,c.date,c.validity||""]}));
+  const items=catalogResults(entries,state);
+  return <><PageHeading title="Credentials" detail="Cybersecurity, coaching, routesetting, and ongoing professional development."/><CatalogFilters entries={entries} state={state} setState={setState} label="Credentials" categoryLabel="Job category" kindLabel="Issuer" count={items.length}/><div className="record-list">{items.map(({item:c,category})=><RecordRow key={c.title} title={c.title} mark={organizationMark(c.issuer)} meta={[c.issuer,category,c.validity].filter(Boolean).join(" · ")} dateLabel={c.date} body={c.detail}><PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching credentials. Try clearing the filters.</p>}</>;
+}
+function recognitionKind(c:Recognition) {
+  if(c.dateLabel.startsWith("Upcoming"))return "Upcoming";
+  if(c.dateLabel.startsWith("Published")||c.dateLabel.startsWith("Publication date"))return "Articles & media";
+  return "Honors & records";
+}
 function RecognitionPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
-  const [search,S]=useState("");const [time,T]=useState<Timeframe>("All Time");const [category,C]=useState("All");
-  const items=newestFirst(recentOnly(recognition,time)).filter(c=>(category==="All"||c.category===category)&&matches(search,c.title,c.source,c.description,c.dateLabel));
-  return <><PageHeading title="Recognition" detail="Writing, media features, academic honors, and competition results."/><Filters search={search} setSearch={S} time={time} setTime={T} categories={recognitionCategories} category={category} setCategory={C}/><div className="record-list">{items.map(c=><RecordRow key={c.title} title={c.title} meta={c.category+" · "+c.source} dateLabel={c.dateLabel} body={c.description}><div className="actions">{c.url && <ExternalLink className="text-button" href={c.url}>Read source</ExternalLink>}<PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching entries.</p>}<details className="surface collection"><summary>Featured publications & organizations <span>({partnerLogos.length})</span></summary><p className="muted">Each entry identifies my relationship with the organization; logos do not imply endorsement.</p><div className="organization-list">{partnerLogos.map(o=><div className="organization-row" key={o.name}><img src={assetPath("/images/"+o.file)} loading="lazy" alt=""/><div><strong>{o.name}</strong><p>{o.context}</p></div>{o.url && <ExternalLink className="text-button" href={o.url}>Source</ExternalLink>}</div>)}</div></details></>;
+  const [state,setState]=useState(()=>catalogDefaults());
+  const entries=recognition.map(c=>({item:c,title:c.title,category:c.category,date:c.sortDate,kind:recognitionKind(c),keywords:[c.source,c.description,c.dateLabel]}));
+  const items=catalogResults(entries,state);
+  return <><PageHeading title="Recognition & articles" detail="Writing, media features, academic honors, and competition results."/><CatalogFilters entries={entries} state={state} setState={setState} label="Entries" kindLabel="Entry type" count={items.length}/><div className="record-list">{items.map(({item:c})=><RecordRow key={c.title} title={c.title} mark={organizationMark(c.source)} meta={c.category+" · "+c.source} dateLabel={c.dateLabel} body={c.description}><div className="actions">{c.url && <ExternalLink className="text-button" href={c.url}>Read source</ExternalLink>}<PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching entries. Try clearing the filters.</p>}<details className="surface collection"><summary>Featured publications & organizations <span>({partnerLogos.length})</span></summary><p className="muted">Each entry identifies my relationship with the organization; logos do not imply endorsement.</p><div className="organization-list">{partnerLogos.map(o=><div className="organization-row" key={o.name}><img src={assetPath("/images/"+o.file)} loading="lazy" alt=""/><div><strong>{o.name}</strong><p>{o.context}</p></div>{o.url && <ExternalLink className="text-button" href={o.url}>Source</ExternalLink>}</div>)}</div></details></>;
 }
 const associations = [
   "UCCS Climbing Club · Founder & President","USA Climbing · Athlete, Coach, and Routesetter","Escape Climbing · Escape Athlete","Society of Women Engineers (SWE)","Colorado Space Business Roundtable (CSBR) · Alumni Ambassador","Aerospace States Association (ASA)","AMTA Mock Trial · Outstanding Witness","American Institute of Aeronautics and Astronautics (AIAA)","Asian Vibes in Denver (AVID)","Centura Diversity & Inclusion Council","Colorado Space Grant Consortium (COSGC)","Fellowship of Christian Athletes (FCA)","Phi Alpha Delta (P.A.D.)","Springs Rescue Mission · Volunteer","UCCS Pre-Health Society","UCCS Pre-Law Society"
