@@ -167,15 +167,18 @@ const projects: Project[] = [
 
   {
     number: "05",
-    category: "FULL-STACK WEB APPLICATION",
+    category: "FULL-STACK WEB APPLICATION · PASSION PROJECT",
     title: "The Ti Times",
-    subtitle: "Automated Digital Newspaper",
+    subtitle: "Digital Newspapers · News, Learning, & Productivity",
     description:
-      "Automated, personalized briefing platform combining public data aggregation with an authenticated workspace.",
+      "I used to read several newsletters a day, moving between tabs to keep up with the world, learn something new, and stay organized. I wanted a free-to-use space for news, productivity, and learning that I could open whenever I needed it. What began as my own daily briefing grew into a passion project for other readers, with editions built around their interests, routines, and personal touches. I continue to work on security, new features, and user testing daily.",
     details: [
-      "Built scheduled Python collectors to ingest RSS and public APIs, filter and rank source records, and publish dated JSON editions through GitHub Actions twice daily.",
-      "Developed a React/Vite interface with searchable briefings, ranked job listings, interactive learning modules, and route visualization.",
-      "Integrated Supabase Auth, Google OAuth, PostgreSQL row-level ownership policies, and Edge Functions; separated public feeds from private account records and optional Calendar/Tasks access."
+      "Personalized daily briefings: scheduled Python collectors aggregate RSS and public APIs, rank and deduplicate stories, and publish dated editions twice daily. Readers can explore source links, context, and critical-thinking prompts.",
+      "My Desk: a signed-in workspace for saved reading, planning, career tools, travel itineraries, and optional Google Calendar and Tasks connections.",
+      "Interactive learning and productivity: cybersecurity and networking labs, engineering visualizations, a piano learning studio, browser-based file utilities, and searchable reference tools.",
+      "Individual editions: expanded the project into The Solafliy Times, with its own engineering, chess, speedcubing, and automotive interests, visual theme, and personalized interactions.",
+      "Security and reliability: implemented Google OAuth through Supabase Auth, PostgreSQL row-level access policies, and separation of public content from private records. GitHub Actions automate responsive tests, dependency audits, and source and build scans.",
+      "Ongoing product development: refine the experience through reader feedback, daily security and feature work, iterative user testing, and a tracked development and support log."
     ],
     stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
     images: [
@@ -195,7 +198,7 @@ const projects: Project[] = [
     title: "The Solafliy Times",
     subtitle: "Personalized Engineering & Learning Newspaper",
     description:
-      "Engineering-oriented briefing and learning application with personalized research, career, and productivity tools.",
+      "A companion edition of my Digital Newspapers passion project, designed around another reader’s engineering, research, career, and personal interests. The shared platform supports distinct content, visual themes, and thoughtful personal touches.",
     details: [
       "Implemented a twice-daily Python/RSS/API collection pipeline with categorized research digests, source provenance, and ranked engineering job leads.",
       "Built interactive DSP learning visualizations, speedcubing algorithm tools, and browser-based games using React and JavaScript.",
@@ -709,8 +712,33 @@ function ProjectCard({project,onOpen,compact=false}: {project:Project;onOpen:(g:
 function MonetNote() {
   return <p className="monet-note">The background is <ExternalLink href="https://publications.artic.edu/node/135551"><em>The Artist’s House at Argenteuil</em> (1873)</ExternalLink> by Claude Monet, one of my favorite artists. He painted around 180 canvases during his nearly seven years in Argenteuil.</p>;
 }
+function FeaturedNewspaper({onOpen}: {onOpen:(g:Gallery)=>void}) {
+  const paper=projects[4];
+  const openDetails=()=>onOpen({title:paper.title,images:paper.images,project:paper});
+  return <section className="surface passion-feature" aria-labelledby="passion-project-title">
+    <div className="passion-copy">
+      <div className="eyebrow">Featured passion project · Digital newspapers</div>
+      <h2 id="passion-project-title">The Ti Times</h2>
+      <p>{paper.description}</p>
+      <ul className="passion-highlights">
+        <li><strong>Daily briefing</strong> Curated news, research, career alerts, and source context.</li>
+        <li><strong>My Desk</strong> Personal planning, travel, saved reading, and optional Google integrations.</li>
+        <li><strong>Learning & tools</strong> Interactive labs, practical utilities, and reader-specific experiences.</li>
+      </ul>
+      <div className="actions">
+        <ExternalLink className="button primary" href={paper.live!}>Read The Ti Times</ExternalLink>
+        <button className="button" type="button" onClick={openDetails}>Project details</button>
+        <ExternalLink className="text-button" href={projects[5].live!}>Companion edition</ExternalLink>
+      </div>
+    </div>
+    <button className="passion-preview" type="button" aria-label="View The Ti Times screenshots and project details" onClick={openDetails}>
+      <img src={paper.images[0]} alt="Preview of The Ti Times digital newspaper" loading="lazy"/>
+      <span>View project screenshots</span>
+    </button>
+  </section>;
+}
 function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
-  const featured = [projects[4],projects[0],projects[3]];
+  const featured = [projects[0],projects[3],projects[2]];
   return <>
     <section className="hero-panel">
       <div className="hero-copy">
@@ -726,6 +754,7 @@ function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
     <div className="credential-band">
       <a href="#credentials"><span className="small-dot"></span>CompTIA Security+</a><a href="#credentials">DoD IAT Level II</a><a href="#experience">B.S. Computer Science, Cum Laude</a><a href="#credentials">Active TS/SCI Clearance</a>
     </div>
+    <FeaturedNewspaper onOpen={onOpen}/>
     <div className="overview-grid">
       <section className="surface overview-career">
         <SectionTitle title="Experience" link="Full experience" href="#experience"/>
@@ -738,7 +767,7 @@ function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
         <div className="quick-links"><a href="#credentials"><strong>USA Climbing</strong><span>Level 1 Routesetter · Level 2 Coach</span></a><a href="#climbing"><strong>Competitive climbing</strong><span>Results and photo highlights</span></a><a href="#community"><strong>Community & service</strong><span>Mentorship and inclusive recreation</span></a></div>
       </section>
     </div>
-    <section className="featured-section"><SectionTitle title="Selected projects" link="All projects" href="#projects"/><div className="featured-grid">{featured.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen} compact/>)}</div></section>
+    <section className="featured-section"><SectionTitle title="Other selected projects" link="All projects" href="#projects"/><div className="featured-grid">{featured.map(p=><ProjectCard key={p.title} project={p} onOpen={onOpen} compact/>)}</div></section>
   </>;
 }
 function ProjectsPage({onOpen}: {onOpen:(g:Gallery)=>void}) {

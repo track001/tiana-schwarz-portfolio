@@ -375,3 +375,19 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 /* Preserve the original crescent frame, with a tighter CSS-only crop for the opt-in portrait. */
 .portrait-preview-crop{position:absolute;inset:0;display:block;overflow:hidden;border-radius:50%;border:1px solid #e6b28b59;box-shadow:0 4px 18px #160c16a8;box-sizing:border-box}
 .moon-frame .portrait-preview-crop img{position:absolute;width:165%;max-width:none;height:auto;aspect-ratio:auto;left:-32.5%;top:-75%;border:0;border-radius:0;box-shadow:none}
+
+/* Featured digital newspaper: reuse the portfolio's warm palette and existing screenshots. */
+.passion-feature{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);align-items:center;margin-bottom:17px;padding:22px;box-shadow:0 0 20px #d88f7812}
+.passion-copy{min-width:0;display:flex;flex-direction:column;gap:9px}
+.passion-copy h2{font-size:clamp(28px,3.1vw,38px);letter-spacing:-.035em}
+.passion-copy>p{font-size:13.5px;line-height:1.65;max-width:78ch}
+.passion-highlights{display:grid;gap:5px;margin:4px 0;padding:0;list-style:none;font-size:12.5px;line-height:1.5;color:var(--sub)}
+.passion-highlights strong{color:var(--accent-strong);font-weight:650;margin-right:4px}
+.passion-feature .actions{margin-top:5px}
+.passion-feature .actions>*{min-height:44px}
+.passion-preview{min-width:0;display:flex;flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#100e15;color:var(--sub);text-align:left;transition:border-color .16s,box-shadow .16s}
+.passion-preview:hover{border-color:var(--line-strong);box-shadow:0 0 14px #d88f781c}
+.passion-preview img{display:block;width:100%;height:auto;object-fit:contain}
+.passion-preview span{display:block;padding:9px 12px;color:var(--accent-strong);border-top:1px solid var(--line);font-size:12px;text-align:center}
+@media(max-width:950px){.passion-feature{grid-template-columns:minmax(0,1fr);gap:15px}.passion-preview{max-width:540px;width:100%;justify-self:center}}
+@media(max-width:640px){.passion-feature{padding:16px}.passion-copy>p{font-size:13px}.passion-highlights{gap:8px}.passion-feature .actions{gap:7px}}
