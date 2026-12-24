@@ -23,7 +23,7 @@ h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.22}
 p{color:var(--sub)}
 img{display:block;max-width:100%}
-.site-shell{min-height:100vh;isolation:isolate}
+.site-shell{--art-image:url('/images/monet-artist-house.webp');min-height:100vh;isolation:isolate}
 .art-background{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
  linear-gradient(112deg,rgba(18,13,22,.94),rgba(40,20,28,.83) 36%,rgba(31,19,29,.84) 72%,rgba(21,14,22,.91)),
  var(--art-image) 56% 53%/cover no-repeat;
@@ -422,3 +422,4 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:1150px){.catalog-filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.catalog-filter-grid .catalog-search{grid-column:1/-1}}
 @media(max-width:640px){.catalog-filters.surface{padding:12px;margin-bottom:15px}.catalog-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-filter-grid input,.catalog-filter-grid select{height:44px;font-size:16px}.catalog-filter-grid select{font-size:16px}.record-heading{gap:9px}.record-heading .brand-mark{width:36px;height:36px;font-size:10px}.dated-summary .record-date{margin-left:45px;white-space:normal}.project-card .project-main{min-height:125px}.project-card.compact .project-main{min-height:86px}}
 @media(max-width:350px){.catalog-filter-grid{grid-template-columns:minmax(0,1fr)}.record-heading .brand-mark{width:31px;height:31px}.dated-summary .record-date{margin-left:40px}}
+

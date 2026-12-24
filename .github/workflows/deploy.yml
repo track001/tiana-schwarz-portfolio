@@ -1,56 +1,134 @@
-name: Deploy portfolio to GitHub Pages
-
+name: Portfolio security, acceptance tests, and Pages deployment
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '30 15 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: portfolio-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  quality:
+    name: Dependency audit, production build, and browser acceptance
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          node-version: 20
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build React application
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c461a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fail on any reported npm vulnerability
+        run: npm audit --audit-level=low
+      - name: Scan source and public assets
+        run: npm run security
+      - name: Typecheck and build
         run: npm run build
-
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Scan generated site
+        run: python3 scripts/security_scan.py --build
+      - name: Install pinned browser test version
+        run: |
+          python -m pip install --disable-pip-version-check --no-input playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise all sections at phone, tablet, and desktop sizes
+        run: python3 scripts/browser_test.py --local --screenshots test-results
+      - name: Retain visual verification screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          path: ./build
+          name: portfolio-browser-screenshots
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload verified Pages build
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: dist
+
+  codeql:
+    name: CodeQL JavaScript/TypeScript security analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          category: /language:javascript-typescript
 
   deploy:
+    name: Deploy tested portfolio
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [quality, codeql]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
-    needs: build
-
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  live:
+    name: Verify live site after deployment or weekly review
+    needs: [deploy, quality]
+    if: always() && (needs.deploy.result == 'success' || (github.event_name == 'schedule' && needs.quality.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check --no-input playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Check live site at mobile and desktop widths
+        run: |
+          for attempt in 1 2 3; do
+            if python3 scripts/browser_test.py --live --width 390 --width 1440 --screenshots test-results; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Retain live verification screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: portfolio-live-screenshots
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14

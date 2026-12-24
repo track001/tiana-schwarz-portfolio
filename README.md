@@ -22,3 +22,20 @@ I’m a Computer Science graduate and cleared DoD contractor working in cyber mi
 Built with **React + TypeScript** and deployed through **GitHub Pages**.
 
 `Colorado Springs, CO` • [GitHub](https://github.com/track001) • [LinkedIn](https://www.linkedin.com/in/tschwarz001/)
+
+
+## Development and verification
+
+Requires Node.js 24 and Python 3.12 for the browser checks.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm audit --audit-level=low
+python3 scripts/security_scan.py --build
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+npm test
+```
+
+The Pages release uses Vite, a locked dependency tree, and a security and browser acceptance gate. The same automated checks run weekly and on changes. See [Security and testing](SECURITY.md) for the scope and limitations.
