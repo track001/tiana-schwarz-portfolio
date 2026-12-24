@@ -840,11 +840,12 @@ function catalogResults<T>(items:CatalogEntry<T>[],state:CatalogState) {
   });
 }
 function CatalogFilters<T>({entries,state,setState,label,categoryLabel="Category",kindLabel,featured=false,count}: {entries:CatalogEntry<T>[];state:CatalogState;setState:(s:CatalogState)=>void;label:string;categoryLabel?:string;kindLabel?:string;featured?:boolean;count:number}) {
-  const options=(values:(string|undefined)[])=>[...new Set(values.filter((v):v is string=>!!v))].sort((a,b)=>a.localeCompare(b));
+  const options=(values:(string|undefined)[])=>Array.from(new Set(values.filter((v):v is string=>!!v))).sort((a,b)=>a.localeCompare(b));
   const years=options(entries.map(e=>e.date?.slice(0,4))).reverse();
   const update=<K extends keyof CatalogState>(key:K,value:CatalogState[K])=>setState({...state,[key]:value});
   const kinds=options(entries.map(e=>e.kind));
-  const dirty=Object.entries(catalogDefaults(featured)).some(([k,v])=>state[k as keyof CatalogState]!==v);
+  const defaults=catalogDefaults(featured);
+  const dirty=(Object.keys(defaults) as (keyof CatalogState)[]).some(k=>state[k]!==defaults[k]);
   return <section className="catalog-filters surface" aria-label={label+" filters"}>
     <div className="catalog-filter-grid">
       <label className="catalog-search"><span>Search {label.toLowerCase()}</span><input type="search" value={state.query} onChange={e=>update("query",e.target.value)} placeholder="Search names, keywords, or details"/></label>
