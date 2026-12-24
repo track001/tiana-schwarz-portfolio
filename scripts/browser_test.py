@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import os
 import threading
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -50,6 +51,17 @@ def local_server():
     finally:
         server.shutdown()
         server.server_close()
+
+def poll(page, predicate, timeout=30000):
+    # Evaluate a callable directly through the browser automation protocol.
+    # wait_for_function with a string may use eval and trip strict page CSP.
+    deadline = time.monotonic() + timeout / 1000
+    while time.monotonic() < deadline:
+        if page.evaluate(predicate):
+            return
+        page.wait_for_timeout(100)
+    raise AssertionError(f"Timed out waiting for {predicate}")
+
 
 def nav(page, label):
     page.get_by_role("navigation", name="Portfolio sections").get_by_role("link", name=label, exact=True).click()
@@ -108,7 +120,7 @@ def run(browser, base, width, output):
     assert policy and "default-src 'none'" in policy and "script-src 'self'" in policy and "style-src 'self'" in policy
     assert "'unsafe-inline'" not in policy and "'unsafe-eval'" not in policy
     expect(page.locator(".portrait img")).to_be_visible()
-    page.wait_for_function("document.querySelector('.portrait img').naturalWidth>0")
+    poll(page, "() => document.querySelector('.portrait img')?.naturalWidth>0")
     expect(page.get_by_role("link", name="Read The Ti Times")).to_have_attribute("href", "https://track001.github.io/The-Ti-Times/")
     expect(page.locator(".featured-grid").get_by_role("heading", name="A.R.E.S.", exact=True)).to_have_count(0)
     for slug, label in NAV:
@@ -127,7 +139,7 @@ def run(browser, base, width, output):
             page.get_by_role("button", name="View The Ti Times details", exact=True).click()
             dialog = page.get_by_role("dialog")
             expect(dialog).to_be_visible()
-            page.wait_for_function("document.querySelector('.gallery-image img').naturalWidth>0")
+            poll(page, "() => document.querySelector('.gallery-image img')?.naturalWidth>0")
             before = dialog.locator(".gallery-image img").get_attribute("src")
             dialog.get_by_role("button", name="Next image").click()
             assert dialog.locator(".gallery-image img").get_attribute("src") != before
@@ -151,7 +163,7 @@ def run(browser, base, width, output):
             page.get_by_text("Preview résumé", exact=True).first.click()
         # Only visible content is checked; lazy images below the fold may not load yet.
         page.evaluate("document.querySelectorAll('img').forEach(e=>e.loading='eager')")
-        page.wait_for_function("Array.from(document.images).filter(e=>e.getBoundingClientRect().width>0).every(e=>e.complete&&e.naturalWidth>0)",timeout=30000)
+        poll(page, "() => Array.from(document.images).filter(e=>e.getBoundingClientRect().width>0).every(e=>e.complete&&e.naturalWidth>0)")
         assert not page.evaluate("window.__portfolioCsp"), "Browser reported CSP violations"
         if output:
             output.mkdir(parents=True, exist_ok=True)
