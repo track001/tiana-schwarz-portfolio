@@ -118,7 +118,7 @@ const projects: Project[] = [
   },
   {
     number: "03",
-    featured: true, sortDate: "2022-05-02", dateLabel: "May 2022 · research feature", field: "Embedded systems & research", mark: {initials:"AR"},
+    sortDate: "2022-05-02", dateLabel: "May 2022 · research feature", field: "Embedded systems & research", mark: {initials:"AR"},
     category: "EMBEDDED SYSTEMS / SPACE RESEARCH",
     title: "A.R.E.S.",
     subtitle: "Off-Planet IMU Wearable Research",
@@ -781,7 +781,7 @@ function FeaturedNewspaper({onOpen}: {onOpen:(g:Gallery)=>void}) {
   </section>;
 }
 function Overview({onOpen}: {onOpen:(g:Gallery)=>void}) {
-  const featured = [projects[0],projects[3],projects[2]];
+  const featured = projects.filter(p=>p.featured && p.title!=="The Ti Times");
   return <>
     <section className="hero-panel">
       <div className="hero-copy">
@@ -832,7 +832,7 @@ function catalogResults<T>(items:CatalogEntry<T>[],state:CatalogState) {
     if(state.sort==="category")return a.category.localeCompare(b.category)||nameSort(a,b);
     if(state.sort==="featured"){
       if(!!a.featured!==!!b.featured)return a.featured?-1:1;
-      const priority=["The Ti Times","The Solafliy Times","SCC SOP Hub","Battle of Brawn","A.R.E.S."];
+      const priority=["The Ti Times","The Solafliy Times","SCC SOP Hub","Battle of Brawn"];
       if(a.featured&&b.featured)return (priority.indexOf(a.title)===-1?99:priority.indexOf(a.title))-(priority.indexOf(b.title)===-1?99:priority.indexOf(b.title))||nameSort(a,b);
     }
     if(!a.date||!b.date)return a.date?-1:b.date?1:nameSort(a,b);
