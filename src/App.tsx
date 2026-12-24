@@ -171,14 +171,14 @@ const projects: Project[] = [
     title: "The Ti Times",
     subtitle: "Digital Newspapers · News, Learning, & Productivity",
     description:
-      "I used to read several newsletters a day, moving between tabs to keep up with the world, learn something new, and stay organized. I wanted a free-to-use space for news, productivity, and learning that I could open whenever I needed it. What began as my own daily briefing grew into a passion project for other readers, with editions built around their interests, routines, and personal touches. I continue to work on security, new features, and user testing daily.",
+      "I used to read several newsletters a day, moving between tabs to keep up with the world, learn something new, and stay organized. I wanted a free-to-use space for news, productivity, and learning that I could open whenever I needed it. What began as my own daily briefing grew into a passion project for other readers, with editions built around their interests, routines, and personal touches. I continue to refine security and features, with weekly user testing.",
     details: [
       "Personalized daily briefings: scheduled Python collectors aggregate RSS and public APIs, rank and deduplicate stories, and publish dated editions twice daily. Readers can explore source links, context, and critical-thinking prompts.",
       "My Desk: a signed-in workspace for saved reading, planning, career tools, travel itineraries, and optional Google Calendar and Tasks connections.",
       "Interactive learning and productivity: cybersecurity and networking labs, engineering visualizations, a piano learning studio, browser-based file utilities, and searchable reference tools.",
       "Individual editions: expanded the project into The Solafliy Times, with its own engineering, chess, speedcubing, and automotive interests, visual theme, and personalized interactions.",
       "Security and reliability: implemented Google OAuth through Supabase Auth, PostgreSQL row-level access policies, and separation of public content from private records. GitHub Actions automate responsive tests, dependency audits, and source and build scans.",
-      "Ongoing product development: refine the experience through reader feedback, daily security and feature work, iterative user testing, and a tracked development and support log."
+      "Ongoing product development: refine the experience through reader feedback, continued security and feature work, weekly user testing, and a tracked development and support log."
     ],
     stack: ["React", "Vite", "Python", "REST APIs", "Supabase", "PostgreSQL", "Google OAuth", "GitHub Actions"],
     images: [
