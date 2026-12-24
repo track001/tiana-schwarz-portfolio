@@ -24,6 +24,7 @@ type Project = {
   github?: string;
   planned?: boolean;
   screenshot?: boolean;
+  inspiration?: { label: string; url: string; context: string };
 };
 
 type Resume = {
@@ -170,6 +171,7 @@ const projects: Project[] = [
     category: "FULL-STACK WEB APPLICATION · PASSION PROJECT",
     title: "The Ti Times",
     subtitle: "Digital Newspapers · News, Learning, & Productivity",
+    inspiration: { label: "Karen X. Cheng’s The Morning Newspaper", url: "https://newspaper.karenx.com/", context: "a personalized Grok bot" },
     description:
       "I used to read several newsletters a day, moving between tabs to keep up with the world, learn something new, and stay organized. I wanted a free-to-use space for news, productivity, and learning that I could open whenever I needed it. What began as my own daily briefing grew into a passion project for other readers, with editions built around their interests, routines, and personal touches. I continue to refine security and features, with weekly user testing.",
     details: [
@@ -685,7 +687,7 @@ function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
   return <dialog ref={ref} className="gallery-dialog" aria-labelledby="gallery-title" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}} onKeyDown={e=>{if(count>1 && e.key==="ArrowLeft"){e.preventDefault();step(-1)} if(count>1 && e.key==="ArrowRight"){e.preventDefault();step(1)}}}>
     <div className="dialog-inner">
       <header className="dialog-heading"><div><div className="eyebrow">{p ? p.category : "Photo gallery"}</div><h2 id="gallery-title">{gallery.title}</h2>{p && <p>{p.subtitle}</p>}</div><button className="close-button" type="button" aria-label="Close details" onClick={onClose}>×</button></header>
-      {p && <div className="dialog-details">{p.description && <p>{p.description}</p>}{p.details?.length ? <ul className="project-details-list">{p.details.map(detail=><li key={detail}>{detail}</li>)}</ul> : null}{p.planned && <p>Planned project.</p>}{p.stack.length>0 && <Tags items={p.stack}/>}<div className="actions">{p.live && <ExternalLink className="button primary" href={p.live}>Open project</ExternalLink>}{p.github && <ExternalLink className="button" href={p.github}>Source code</ExternalLink>}</div></div>}
+      {p && <div className="dialog-details">{p.description && <p>{p.description}</p>}{p.inspiration && <p>Originally inspired by <ExternalLink href={p.inspiration.url}><u>{p.inspiration.label}</u></ExternalLink>, {p.inspiration.context}.</p>}{p.details?.length ? <ul className="project-details-list">{p.details.map(detail=><li key={detail}>{detail}</li>)}</ul> : null}{p.planned && <p>Planned project.</p>}{p.stack.length>0 && <Tags items={p.stack}/>}<div className="actions">{p.live && <ExternalLink className="button primary" href={p.live}>Open project</ExternalLink>}{p.github && <ExternalLink className="button" href={p.github}>Source code</ExternalLink>}</div></div>}
       {count>0 && <div className="gallery">
         <div className="gallery-image"><img src={gallery.images[index]} alt={gallery.title+" preview "+(index+1)+" of "+count}/></div>
         <div className="gallery-controls">
@@ -720,6 +722,7 @@ function FeaturedNewspaper({onOpen}: {onOpen:(g:Gallery)=>void}) {
       <div className="eyebrow">Featured passion project · Digital newspapers</div>
       <h2 id="passion-project-title">The Ti Times</h2>
       <p>{paper.description}</p>
+      {paper.inspiration && <p>Originally inspired by <ExternalLink href={paper.inspiration.url}><u>{paper.inspiration.label}</u></ExternalLink>, {paper.inspiration.context}.</p>}
       <ul className="passion-highlights">
         <li><strong>Daily briefing</strong> Curated news, research, career alerts, and source context.</li>
         <li><strong>My Desk</strong> Personal planning, travel, saved reading, and optional Google integrations.</li>
