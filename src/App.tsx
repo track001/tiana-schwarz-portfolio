@@ -11,7 +11,7 @@ function Portrait() {
 }
 
 
-type BrandMark = {initials:string;file?:string};
+type BrandMark = {initials:string;file?:string;tone?:"app"|"black"|"dog"|"light"};
 
 type Project = {
   number: string;
@@ -64,7 +64,7 @@ type TimelineItem = {
 const projects: Project[] = [
   {
     number: "01",
-    featured: true, sortDate: "2025-10-19", dateLabel: "Oct 2025 · initial development", field: "Competition & operations", mark: {file:"scc-icon.png",initials:"SCC"},
+    featured: true, sortDate: "2025-10-19", dateLabel: "Oct 2025 · initial development", field: "Competition & operations", mark: {file:"scc-icon.png",initials:"SCC",tone:"black"},
     category: "COMPETITION OPERATIONS",
     title: "Battle of Brawn",
     subtitle: "Competition Operations System",
@@ -147,7 +147,7 @@ const projects: Project[] = [
  
 {
   number: "04",
-    sortDate: "2026-10-23", dateLabel: "Oct 2026 · repository created", field: "Systems & automation", mark: {initials:"TT"},
+    sortDate: "2026-10-23", dateLabel: "Oct 2026 · repository created", field: "Systems & automation", mark: {initials:"TT",file:"smirky_dog.png",tone:"dog"},
   category: "SYSTEM MONITORING / AUTOMATION",
   title: "TRON Telemetry",
   subtitle: "Portable Windows Desktop Monitoring Dashboard",
@@ -179,7 +179,7 @@ const projects: Project[] = [
 
   {
     number: "05",
-    featured: true, sortDate: "2026-10-23", dateLabel: "Oct 2026 · repository created", field: "Software & web", mark: {file:"ti-times-icon.png",initials:"Ti"},
+    featured: true, sortDate: "2026-10-23", dateLabel: "Oct 2026 · repository created", field: "Software & web", mark: {file:"ti-times-touch-icon.png",initials:"Ti",tone:"app"},
     category: "FULL-STACK WEB APPLICATION · PASSION PROJECT",
     title: "The Ti Times",
     subtitle: "Digital Newspapers · News, Learning, & Productivity",
@@ -208,7 +208,7 @@ const projects: Project[] = [
   },
   {
     number: "06",
-    featured: true, sortDate: "2026-12-15", dateLabel: "Dec 2026 · repository created", field: "Software & web", mark: {file:"solafliy-icon.png",initials:"ST"},
+    featured: true, sortDate: "2026-12-15", dateLabel: "Dec 2026 · repository created", field: "Software & web", mark: {file:"solafliy-touch-icon.png",initials:"ST",tone:"app"},
     category: "FULL-STACK WEB APPLICATION",
     title: "The Solafliy Times",
     subtitle: "Personalized Engineering & Learning Newspaper",
@@ -233,7 +233,7 @@ const projects: Project[] = [
   },
   {
     number: "07",
-    sortDate: "2026-09-16", dateLabel: "Sep 2026 · repository created", field: "Software & web", mark: {file:"portfolio-icon.svg",initials:"TS"},
+    sortDate: "2026-09-16", dateLabel: "Sep 2026 · repository created", field: "Software & web", mark: {file:"portfolio-icon.svg",initials:"TS",tone:"black"},
     category: "FRONTEND DEVELOPMENT",
     title: "Technical Portfolio",
     subtitle: "Personal Portfolio Website",
@@ -270,7 +270,7 @@ const projects: Project[] = [
     sortDate: "2025-10-19",
     dateLabel: "Oct 2025 · initial development",
     field: "Competition & operations",
-    mark: {file:"scc-icon.png",initials:"SCC"},
+    mark: {file:"scc-icon.png",initials:"SCC",tone:"black"},
     description: "A centralized operations and training hub for Springs Climbing Center, developed alongside the Battle of Brawn competition tools.",
     details: [
       "Organizes onboarding, staff references, operational procedures, and resource search into a single browser-based interface.",
@@ -587,16 +587,16 @@ type CommunityItem = {
 
 const communityItems: CommunityItem[] = [
   { title: "UCCS Scholarship Essay Review", category: "EDUCATION · VOLUNTEERING", dateLabel: "Date not specified", organization: "UCCS Alumni Volunteer Opportunities", description: "Volunteered to review scholarship application essays, supporting the evaluation of student submissions and access to educational opportunities.", url: "https://alumni.uccs.edu/get-involved/volunteer-opportunities", linkLabel: "UCCS volunteer opportunities ↗" },
-  { title: "Outside Days 2026", category: "ADAPTIVE RECREATION", dateLabel: "May 30, 2026", sortDate: "2026-05-30", organization: "Adaptive Adventures · Westminster, Colorado", description: "Assisted adaptive athletes and para climbers at the climbing wall and information booth. Supported inclusive recreation and learned more about equipment considerations and accessibility barriers." },
-  { title: "Pikes Peak Regional Science & Engineering Fair", category: "STEM OUTREACH", dateLabel: "February 2022", sortDate: "2022-02-01", organization: "Volunteer Judge · Colorado", description: "Reviewed more than 40 STEM projects by students in grades 6–12 from four Colorado counties, evaluated presentations, and offered feedback to encourage future scientists and engineers." },
-  { title: "CU Medical Foot Clinic", category: "HEALTHCARE ACCESS", dateLabel: "February–June 2022", sortDate: "2022-06-01", organization: "Springs Rescue Mission · Colorado Springs", description: "Supported podiatric care for adults experiencing homelessness alongside medical professionals, including foot-health screening, patient education, and follow-up referrals." },
-  { title: "Diversity & Inclusion Council", category: "HEALTH EQUITY", dateLabel: "February 2022–June 2023", sortDate: "2023-06-01", organization: "CommonSpirit Health / Centura Health", description: "Served on the Health Disparities Committee, contributing to discussions and initiatives focused on health equity and inclusive practices for staff and patients." },
+  { title: "Outside Days 2026", url: "https://www.outsideonline.com/culture/books-media/outside-festival-outside-days", linkLabel: "2026 event announcement", category: "ADAPTIVE RECREATION", dateLabel: "May 30, 2026", sortDate: "2026-05-30", organization: "Adaptive Adventures · Westminster, Colorado", description: "Assisted adaptive athletes and para climbers at the climbing wall and information booth. Supported inclusive recreation and learned more about equipment considerations and accessibility barriers." },
+  { title: "Pikes Peak Regional Science & Engineering Fair", url: "https://csef.natsci.colostate.edu/regional-science-fairs/", linkLabel: "Regional science fair website", category: "STEM OUTREACH", dateLabel: "February 2022", sortDate: "2022-02-01", organization: "Volunteer Judge · Colorado", description: "Reviewed more than 40 STEM projects by students in grades 6–12 from four Colorado counties, evaluated presentations, and offered feedback to encourage future scientists and engineers." },
+  { title: "CU Medical Foot Clinic", url: "https://springsrescuemission.org/volunteer", linkLabel: "Springs Rescue Mission volunteer opportunities", category: "HEALTHCARE ACCESS", dateLabel: "February–June 2022", sortDate: "2022-06-01", organization: "Springs Rescue Mission · Colorado Springs", description: "Supported podiatric care for adults experiencing homelessness alongside medical professionals, including foot-health screening, patient education, and follow-up referrals." },
+  { title: "Diversity & Inclusion Council", url: "https://www.commonspirit.org/", linkLabel: "CommonSpirit Health website", category: "HEALTH EQUITY", dateLabel: "February 2022–June 2023", sortDate: "2023-06-01", organization: "CommonSpirit Health / Centura Health", description: "Served on the Health Disparities Committee, contributing to discussions and initiatives focused on health equity and inclusive practices for staff and patients." },
   { title: "Assisted Living Community Project", category: "COMMUNITY DEVELOPMENT", dateLabel: "January–May 2018", sortDate: "2018-05-01", organization: "Big Idea Project · La Veta, Colorado · The World Journal (published March 29, 2018) · Courtesy Beckie Ferrell", url: "https://worldjournalnewspaper.com/la-veta-village-gifted-again-with-youth/", linkLabel: "Read World Journal feature ↗", description: "Participated in SkyView Academy’s Big Idea Project at La Veta Village, helping interview four senior residents about their lives, restore a garden, and clean and remove demolition debris to prepare the community space for future events. The team documented residents’ stories through video and a book, and its service was featured in The World Journal on March 29, 2018." },
-  { title: "Alumni Ambassador", category: "AEROSPACE MENTORSHIP", dateLabel: "August 2024–Present", sortDate: "2026-10-27", organization: "Colorado Space Business Roundtable (CSBR) · Alumni Ambassador", description: "Support aerospace and technology networking, mentorship, career guidance, and outreach for students and early-career professionals." },
+  { title: "Alumni Ambassador", url: "https://coloradosbr.org/", linkLabel: "Colorado Space Business Roundtable", category: "AEROSPACE MENTORSHIP", dateLabel: "August 2024–Present", sortDate: "2026-10-27", organization: "Colorado Space Business Roundtable (CSBR) · Alumni Ambassador", description: "Support aerospace and technology networking, mentorship, career guidance, and outreach for students and early-career professionals." },
   { title: "Volunteering in Colorado Springs", category: "COMMUNITY RESOURCE", dateLabel: "Ongoing", sortDate: "2026-10-27", description: "I maintain a GitHub collection of local volunteer opportunities and organizations focused on homelessness, healthcare access, food insecurity, and older adults.", url: "https://github.com/track001/VolunteeringinCOS", linkLabel: "Explore volunteering resources ↗" },
-  { title: "Women's Climb Night · Fall Edition", category: "CLIMBING COMMUNITY", dateLabel: "September 26, 2026", sortDate: "2026-09-26", organization: "Springs Climbing Center · Colorado Springs", description: "Co-hosted a reserved-gym women's climbing event focused on connection, mentorship, and community. Across both editions, more than 60 women participated.", images: ["2womenclimbnight-part1.jpg", "2womenclimbnight-part2.jpg", "2womenclimbnight-part3.jpg", "2womenclimbnight-part4.jpg"], links: [{ label: "Fall Edition · Photo album ↗", url: "https://photos.app.goo.gl/rgmw6X1LwNFdekPc9" }] },
-  { title: "Women's Climb Night · Galentine's Edition", category: "CLIMBING COMMUNITY", dateLabel: "February 13, 2026", sortDate: "2026-02-13", organization: "Springs Climbing Center · Colorado Springs", description: "Co-hosted a Galentine's climbing night, creating a welcoming, reserved-gym space for women to climb together and build community.", images: ["1womenclimbnight-part1.jpg", "1womenclimbnight-part2.jpg", "1womenclimbnight-part3.jpg", "1womenclimbnight-part4.jpg"], links: [{ label: "Galentine's Edition · Photo album ↗", url: "https://photos.app.goo.gl/5CsNSrwEaoYZDmaWA" }] },
-  { title: "Community Food Pantry Support", category: "FOOD ACCESS", dateLabel: "Date not specified", organization: "Colorado Springs, Colorado", description: "Supported food pantry efforts serving underserved communities and improving access to essential food resources." },
+  { title: "Women's Climb Night · Fall Edition", url: "https://springsclimbingcenter.com/", linkLabel: "Springs Climbing Center website", category: "CLIMBING COMMUNITY", dateLabel: "September 26, 2026", sortDate: "2026-09-26", organization: "Springs Climbing Center · Colorado Springs", description: "Co-hosted a reserved-gym women's climbing event focused on connection, mentorship, and community. Across both editions, more than 60 women participated.", images: ["2womenclimbnight-part1.jpg", "2womenclimbnight-part2.jpg", "2womenclimbnight-part3.jpg", "2womenclimbnight-part4.jpg"], links: [{ label: "Fall Edition · Photo album ↗", url: "https://photos.app.goo.gl/rgmw6X1LwNFdekPc9" }] },
+  { title: "Women's Climb Night · Galentine's Edition", url: "https://springsclimbingcenter.com/", linkLabel: "Springs Climbing Center website", category: "CLIMBING COMMUNITY", dateLabel: "February 13, 2026", sortDate: "2026-02-13", organization: "Springs Climbing Center · Colorado Springs", description: "Co-hosted a Galentine's climbing night, creating a welcoming, reserved-gym space for women to climb together and build community.", images: ["1womenclimbnight-part1.jpg", "1womenclimbnight-part2.jpg", "1womenclimbnight-part3.jpg", "1womenclimbnight-part4.jpg"], links: [{ label: "Galentine's Edition · Photo album ↗", url: "https://photos.app.goo.gl/5CsNSrwEaoYZDmaWA" }] },
+  { title: "Community Food Pantry Support", url: "https://careandshare.org/get-involved/volunteer/", linkLabel: "Local food pantry volunteer resources", category: "FOOD ACCESS", dateLabel: "Date not specified", organization: "Colorado Springs, Colorado", description: "Supported food pantry efforts serving underserved communities and improving access to essential food resources." },
 ];
 
 type Timeframe = "All Time" | "Last 12 Months";
@@ -739,7 +739,7 @@ function GalleryDialog({gallery,onClose}: {gallery:Gallery;onClose:()=>void}) {
 }
 function LogoMark({mark, className=""}: {mark:BrandMark;className?:string}) {
   const [failed,setFailed]=useState(false);
-  return <span className={"brand-mark "+className+(mark.file&&!failed?" has-logo":" monogram")} aria-hidden="true">{mark.file&&!failed ? <img src={assetPath("/images/"+mark.file)} alt="" loading="lazy" onError={()=>setFailed(true)}/> : mark.initials}</span>;
+  return <span className={"brand-mark "+className+(mark.file&&!failed?" has-logo"+(mark.tone?" mark-"+mark.tone:""):" monogram")} aria-hidden="true">{mark.file&&!failed ? <img src={assetPath("/images/"+mark.file)} alt="" loading="lazy" onError={()=>setFailed(true)}/> : mark.initials}</span>;
 }
 function ProjectCard({project,onOpen,compact=false}: {project:Project;onOpen:(g:Gallery)=>void;compact?:boolean}) {
   const show=()=>onOpen({title:project.title,images:project.images,project});
@@ -921,8 +921,8 @@ function organizationMark(source:string):BrandMark {
     ["The Scribe",{initials:"SC",file:"the-scribe.png"}],["The Denver Post",{initials:"DP",file:"denverpost.png"}],
     ["Climbing Magazine",{initials:"CM",file:"climbing-magazine.png"}],["Colorado Space Grant Consortium",{initials:"CSG",file:"csgc.jpeg"}],
     ["CompTIA",{initials:"CT",file:"comptia-icon.svg"}],["National CPR Foundation",{initials:"CPR"}],["Telstra / Forage",{initials:"TF"}],["SketchUp",{initials:"SU",file:"sketchup-icon.svg"}],
-    ["UCCS",{initials:"UCCS"}],["CHSAA",{initials:"CHS"}],["American Mock Trial Association",{initials:"AMTA"}],
-    ["Reinvented Magazine",{initials:"RM"}],["SkyView Academy",{initials:"SA"}],["Vail Daily",{initials:"VD"}],["Athletic.net",{initials:"AN"}],
+    ["UCCS",{initials:"UCCS",file:"uccs-logo.webp",tone:"app"}],["CHSAA",{initials:"CHS"}],["American Mock Trial Association",{initials:"AMTA",file:"amta-logo.webp",tone:"black"}],
+    ["Reinvented Magazine",{initials:"RM"}],["SkyView Academy",{initials:"SA",file:"skyview-logo.webp",tone:"light"}],["Vail Daily",{initials:"VD"}],["Athletic.net",{initials:"AN"}],
     ["MileSplit Colorado",{initials:"MS"}],["Colorado Preps",{initials:"CP"}],["Colorado Community Media",{initials:"CCM"}]
   ];
   return marks.find(([key])=>source.startsWith(key))?.[1]||{initials:source.split(/\s+/).slice(0,3).map(w=>w[0]).join("").toUpperCase()};
@@ -942,7 +942,7 @@ function RecognitionPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
   const [state,setState]=useState(()=>catalogDefaults());
   const entries=recognition.map(c=>({item:c,title:c.title,category:c.category,date:c.sortDate,kind:recognitionKind(c),keywords:[c.source,c.description,c.dateLabel]}));
   const items=catalogResults(entries,state);
-  return <><PageHeading title="Recognition & articles" detail="Writing, media features, academic honors, and competition results."/><CatalogFilters entries={entries} state={state} setState={setState} label="Entries" kindLabel="Entry type" count={items.length}/><div className="record-list">{items.map(({item:c})=><RecordRow key={c.title} title={c.title} mark={organizationMark(c.source)} meta={c.category+" · "+c.source} dateLabel={c.dateLabel} body={c.description}><div className="actions">{c.url && <ExternalLink className="text-button" href={c.url}>Read source</ExternalLink>}<PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching entries. Try clearing the filters.</p>}<details className="surface collection"><summary>Featured publications & organizations <span>({partnerLogos.length})</span></summary><p className="muted">Each entry identifies my relationship with the organization; logos do not imply endorsement.</p><div className="organization-list">{partnerLogos.map(o=><div className="organization-row" key={o.name}><img src={assetPath("/images/"+o.file)} loading="lazy" alt=""/><div><strong>{o.name}</strong><p>{o.context}</p></div>{o.url && <ExternalLink className="text-button" href={o.url}>Source</ExternalLink>}</div>)}</div></details></>;
+  return <><PageHeading title="Recognition & articles" detail="Writing, media features, academic honors, and competition results."/><CatalogFilters entries={entries} state={state} setState={setState} label="Entries" kindLabel="Entry type" count={items.length}/><div className="record-list">{items.map(({item:c})=><RecordRow key={c.title} title={c.title} mark={organizationMark(c.title.startsWith("Track & Field Awards · SkyView Academy") ? "SkyView Academy" : c.source)} meta={c.category+" · "+c.source} dateLabel={c.dateLabel} body={c.description}><div className="actions">{c.url && <ExternalLink className="text-button" href={c.url}>Read source</ExternalLink>}<PhotoButton title={c.title} images={c.images} onOpen={onOpen}/></div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching entries. Try clearing the filters.</p>}<details className="surface collection"><summary>Featured publications & organizations <span>({partnerLogos.length})</span></summary><p className="muted">Each entry identifies my relationship with the organization; logos do not imply endorsement.</p><div className="organization-list">{partnerLogos.map(o=><div className="organization-row" key={o.name}><img src={assetPath("/images/"+o.file)} loading="lazy" alt=""/><div><strong>{o.name}</strong><p>{o.context}</p></div>{o.url && <ExternalLink className="text-button" href={o.url}>Source</ExternalLink>}</div>)}</div></details></>;
 }
 const associations = [
   "UCCS Climbing Club · Founder & President","USA Climbing · Athlete, Coach, and Routesetter","Escape Climbing · Escape Athlete","Society of Women Engineers (SWE)","Colorado Space Business Roundtable (CSBR) · Alumni Ambassador","Aerospace States Association (ASA)","AMTA Mock Trial · Outstanding Witness","American Institute of Aeronautics and Astronautics (AIAA)","Asian Vibes in Denver (AVID)","Centura Diversity & Inclusion Council","Colorado Space Grant Consortium (COSGC)","Fellowship of Christian Athletes (FCA)","Phi Alpha Delta (P.A.D.)","Springs Rescue Mission · Volunteer","UCCS Pre-Health Society","UCCS Pre-Law Society"
@@ -950,7 +950,7 @@ const associations = [
 function CommunityPage({onOpen}: {onOpen:(g:Gallery)=>void}) {
   const [search,S]=useState("");const [time,T]=useState<Timeframe>("All Time");
   const items=newestFirst(recentOnly(communityItems,time)).filter(c=>matches(search,c.title,c.category,c.organization,c.description,c.dateLabel));
-  return <><PageHeading title="Community" detail="Volunteer service, STEM outreach, healthcare access, and inclusive recreation."/><Filters search={search} setSearch={S} time={time} setTime={T}/><div className="record-list">{items.map(c=><RecordRow key={c.title} title={c.title} meta={c.category} dateLabel={c.dateLabel} body={c.description}>{c.organization && <p className="muted">{c.organization}</p>}<div className="actions"><PhotoButton title={c.title} images={c.images} onOpen={onOpen}/>{c.links?.map(l=><ExternalLink key={l.url} className="text-button" href={l.url}>{l.label.replace(/\s*↗$/,"")}</ExternalLink>)}{c.url && <ExternalLink className="text-button" href={c.url}>{(c.linkLabel||"Learn more").replace(/\s*↗$/,"")}</ExternalLink>}</div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching activities.</p>}<details className="surface collection"><summary>Associations & organizations <span>({associations.length})</span></summary><ul className="association-list">{associations.map(a=><li key={a}>{a}</li>)}</ul></details></>;
+  return <><PageHeading title="Community" detail="Volunteer service, STEM outreach, healthcare access, and inclusive recreation."/><Filters search={search} setSearch={S} time={time} setTime={T}/><div className="record-list">{items.map(c=><RecordRow key={c.title} title={c.title} mark={c.organization?.startsWith("UCCS")?organizationMark("UCCS"):undefined} meta={c.category} dateLabel={c.dateLabel} body={c.description}>{c.organization && <p className="muted">{c.organization}</p>}<div className="actions"><PhotoButton title={c.title} images={c.images} onOpen={onOpen}/>{c.links?.map(l=><ExternalLink key={l.url} className="text-button" href={l.url}>{l.label.replace(/\s*↗$/,"")}</ExternalLink>)}{c.url && <ExternalLink className="text-button" href={c.url}>{(c.linkLabel||"Learn more").replace(/\s*↗$/,"")}</ExternalLink>}</div></RecordRow>)}</div>{items.length===0 && <p className="empty">No matching activities.</p>}<details className="surface collection"><summary>Associations & organizations <span>({associations.length})</span></summary><ul className="association-list">{associations.map(a=><li key={a}>{a}</li>)}</ul></details></>;
 }
 const aboutPhotos=["aboutme-climbing1-.jpg","aboutme-climbing2-.jpg","aboutme-climbing-3.jpg","aboutme-routesetting-3.jpg","about me setting 1.jpg","about me setting 2.jpg","2026-07-15+BoardReport.jpg","2026-08-31-climbing-magazine.jpg"];
 const competitionPhotos=["2025-09-25+MBP-1.jpg","2025-09-25+MBP-2.jpg","2025-09-25+MBP-3.jpg","2025-12-06+purepressure-1.jpg","2025-12-06+purepressure-2.jpg","2025-12-06+purepressure-3.jpg","2026-01-31-NYR-Arizona.jpg","2025-08-02+HTC-1.jpg","2025-08-02+HTC-3.jpg","2025-08-02+HTC-4.jpg"];

@@ -423,3 +423,12 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:640px){.catalog-filters.surface{padding:12px;margin-bottom:15px}.catalog-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-filter-grid input,.catalog-filter-grid select{height:44px;font-size:16px}.catalog-filter-grid select{font-size:16px}.record-heading{gap:9px}.record-heading .brand-mark{width:36px;height:36px;font-size:10px}.dated-summary .record-date{margin-left:45px;white-space:normal}.project-card .project-main{min-height:125px}.project-card.compact .project-main{min-height:86px}}
 @media(max-width:350px){.catalog-filter-grid{grid-template-columns:minmax(0,1fr)}.record-heading .brand-mark{width:31px;height:31px}.dated-summary .record-date{margin-left:40px}}
 
+
+/* Project and organization marks preserve the actual icon's intended background. */
+.brand-mark.has-logo.mark-app,.brand-mark.has-logo.mark-black,.brand-mark.has-logo.mark-dog,.brand-mark.has-logo.mark-light{padding:0;background:#111018;}
+.brand-mark.has-logo.mark-black{background:#000;}
+.brand-mark.has-logo.mark-dog{background:#181820;padding:2px;}
+.brand-mark.has-logo.mark-light{background:#fff;}
+.brand-mark.has-logo.mark-app img,.brand-mark.has-logo.mark-light img{object-fit:cover;border-radius:0;}
+.brand-mark.has-logo.mark-black img,.brand-mark.has-logo.mark-dog img{object-fit:contain;border-radius:0;}
+.project-thumb.placeholder:has(.mark-black){background:#100e15;}

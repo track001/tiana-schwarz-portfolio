@@ -131,6 +131,18 @@ def run(browser, base, width, output):
             expect(page.locator(".project-card")).to_have_count(9)
             expect(page.locator(".project-card.is-featured")).to_have_count(4)
             assert not page.locator(".project-card").filter(has=page.get_by_role("heading", name="A.R.E.S.", exact=True)).evaluate("e=>e.classList.contains('is-featured')")
+            for title, filename, tone in (
+                ("The Ti Times", "ti-times-touch-icon.png", "app"),
+                ("The Solafliy Times", "solafliy-touch-icon.png", "app"),
+                ("SCC SOP Hub", "scc-icon.png", "black"),
+                ("Battle of Brawn", "scc-icon.png", "black"),
+                ("TRON Telemetry", "smirky_dog.png", "dog"),
+                ("Technical Portfolio", "portfolio-icon.svg", "black"),
+            ):
+                card = page.locator(".project-card").filter(has=page.get_by_role("heading", name=title, exact=True))
+                mark = card.locator(".brand-mark.mark-" + tone)
+                expect(mark.locator("img")).to_have_attribute("src", PREFIX + "images/" + filename)
+                assert mark.evaluate("e=>getComputedStyle(e).backgroundColor") != "rgb(244, 238, 232)"
             catalog(page, "Search projects", ".project-card")
             page.get_by_label("Project type").select_option("Featured")
             expect(page.locator(".project-card")).to_have_count(4)
@@ -150,9 +162,17 @@ def run(browser, base, width, output):
             page.locator(".record-row summary").first.click()
             expect(page.locator(".record-row").first).to_have_attribute("open", "")
         elif slug == "recognition":
+            for logo in ("skyview-logo.webp", "uccs-logo.webp", "amta-logo.webp"):
+                assert page.locator(f'.record-row .brand-mark img[src$="{logo}"]').count() >= 1
             catalog(page, "Search entries", ".record-row")
             page.locator(".record-row summary").first.click()
             expect(page.locator(".record-row").first).to_have_attribute("open", "")
+        elif slug == "community":
+            expect(page.locator(".record-row")).to_have_count(11)
+            for row in page.locator(".record-row").all():
+                row.locator("summary").click()
+                assert row.locator("a[href^='https://']").count() >= 1, row.locator("h2").inner_text()
+            layout(page)
         elif slug == "resumes":
             for link in page.locator(".resume-card a[href$='.pdf']").all():
                 r = context.request.head(link.get_attribute("href") if link.get_attribute("href").startswith("http") else base.split(PREFIX)[0] + link.get_attribute("href"), timeout=30000)
