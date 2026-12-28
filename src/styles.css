@@ -432,3 +432,13 @@ footer a{max-width:100%;overflow-wrap:anywhere}
 .brand-mark.has-logo.mark-app img,.brand-mark.has-logo.mark-light img{object-fit:cover;border-radius:0;}
 .brand-mark.has-logo.mark-black img,.brand-mark.has-logo.mark-dog img{object-fit:contain;border-radius:0;}
 .project-thumb.placeholder:has(.mark-black){background:#100e15;}
+
+/* The publisher's article preview stays accessible without expanding the record. */
+.article-record{display:grid;grid-template-columns:145px minmax(0,1fr);gap:14px;align-items:start;min-width:0;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel)}
+.article-record .record-row{border:0;background:transparent}
+.article-thumbnail{display:block;min-width:0;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);transition:box-shadow .2s,border-color .2s}
+.article-thumbnail:hover,.article-thumbnail:focus-visible{border-color:#e79983;box-shadow:0 0 12px #e7998330}
+.article-thumbnail img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top}
+.article-thumbnail>span{display:block;text-align:center;font-size:11px;font-weight:600;padding:7px 3px;line-height:1.3}
+@media(max-width:600px){.article-record{grid-template-columns:94px minmax(0,1fr);gap:7px;padding:8px}.article-record .record-row summary{padding:6px 5px;gap:6px}.article-record .record-detail{padding:9px 5px}.article-thumbnail>span{font-size:10px}.article-record .record-heading{min-width:0}.article-record .record-date{white-space:normal}.article-record .record-row summary h2{font-size:14px}}
+@media(max-width:360px){.article-record{grid-template-columns:78px minmax(0,1fr);gap:5px}.article-thumbnail>span{font-size:9px}}
