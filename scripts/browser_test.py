@@ -165,6 +165,18 @@ def run(browser, base, width, output):
             for logo in ("skyview-logo.webp", "uccs-logo.webp", "amta-logo.webp"):
                 assert page.locator(f'.record-row .brand-mark img[src$="{logo}"]').count() >= 1
             catalog(page, "Search entries", ".record-row")
+            preview = page.locator(".article-record .article-thumbnail")
+            expect(preview).to_have_count(1)
+            expect(preview).to_have_attribute("href", "https://www.reinventedmagazine.com/post/between-chalk-and-code-lessons-from-climbing-and-cyber")
+            expect(preview).to_have_attribute("target", "_blank")
+            expect(preview.locator("img")).to_have_attribute("src", PREFIX + "images/betweenchalkandcode.png")
+            preview.scroll_into_view_if_needed()
+            poll(page, "() => document.querySelector('.article-thumbnail img')?.naturalWidth > 0")
+            assert preview.evaluate("a=>{const r=a.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth}"), "Article thumbnail clipped"
+            assert page.locator(".article-record").evaluate("e=>e.scrollWidth<=e.clientWidth+1"), "Article card overflow"
+            if output:
+                output.mkdir(parents=True, exist_ok=True)
+                page.locator(".article-record").screenshot(path=str(output/f"reinvented-article-{width}.png"), animations="disabled")
             page.locator(".record-row summary").first.click()
             expect(page.locator(".record-row").first).to_have_attribute("open", "")
         elif slug == "community":
