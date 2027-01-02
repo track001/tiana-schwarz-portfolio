@@ -293,8 +293,8 @@ const resumes: Resume[] = [
     label: "CYBER / ENGINEERING",
     description:
       "Cybersecurity, mission analysis, cyber test and evaluation, software, automation, and technical documentation.",
-    file: assetPath("/resumes/Tiana-Schwarz-Technical-Resume.pdf?v=20d8f13a"),
-    preview: assetPath("/resumes/Tiana-Schwarz-Technical-Resume-20d8f13a.webp"),
+    file: assetPath("/resumes/Tiana-Schwarz-Technical-Resume.pdf?v=a1960c8c"),
+    preview: assetPath("/resumes/Tiana-Schwarz-Technical-Resume-a1960c8c.webp"),
   },
   {
     number: "02",
