@@ -35,6 +35,7 @@ type Project = {
 };
 
 type Resume = {
+  preview?: string;
   number: string;
   title: string;
   label: string;
@@ -292,7 +293,8 @@ const resumes: Resume[] = [
     label: "CYBER / ENGINEERING",
     description:
       "Cybersecurity, mission analysis, cyber test and evaluation, software, automation, and technical documentation.",
-    file: assetPath("/resumes/Tiana-Schwarz-Technical-Resume.pdf"),
+    file: assetPath("/resumes/Tiana-Schwarz-Technical-Resume.pdf?v=20d8f13a"),
+    preview: assetPath("/resumes/Tiana-Schwarz-Technical-Resume-20d8f13a.webp"),
   },
   {
     number: "02",
@@ -895,11 +897,13 @@ function ExperiencePage() {
   </>;
 }
 function ResumesPage() {
-  return <><PageHeading title="Résumés" detail="Technical engineering and climbing-focused versions."/><div className="resume-grid">{resumes.map(r=><article className="surface resume-card" key={r.title}><span className="eyebrow">{r.label}</span><h2>{r.title} résumé</h2><p>{r.description}</p><div className="actions"><ExternalLink className="button primary" href={r.file}>View PDF</ExternalLink><a className="button" href={r.file} download>Download</a></div><ResumePreview file={r.file} title={r.title}/></article>)}</div></>;
+  return <><PageHeading title="Résumés" detail="Technical engineering and climbing-focused versions."/><div className="resume-grid">{resumes.map(r=><article className="surface resume-card" key={r.title}><span className="eyebrow">{r.label}</span><h2>{r.title} résumé</h2><p>{r.description}</p><div className="actions"><ExternalLink className="button primary" href={r.file}>View PDF</ExternalLink><a className="button" href={r.file} download>Download</a></div><ResumePreview preview={r.preview} file={r.file} title={r.title}/></article>)}</div></>;
 }
-function ResumePreview({file,title}: {file:string;title:string}) {
+function ResumePreview({file,title,preview}: Pick<Resume, "file" | "title" | "preview">) {
   const [open,O]=useState(false);
-  return <details className="inline-details" onToggle={e=>O(e.currentTarget.hasAttribute("open"))}><summary>Preview résumé</summary>{open && <iframe className="pdf-preview" src={file+"#toolbar=0&navpanes=0&view=FitH"} title={title+" résumé PDF preview"} loading="lazy"/>}</details>;
+  return <details className="inline-details" onToggle={e=>O(e.currentTarget.hasAttribute("open"))}><summary>Preview résumé</summary>{open && (preview ?
+    <ExternalLink href={file}><img className="pdf-preview" src={preview} width={1461} height={1890} alt={title+" résumé preview. Open full PDF"}/></ExternalLink> :
+    <iframe className="pdf-preview" src={file+"#toolbar=0&navpanes=0&view=FitH"} title={title+" résumé PDF preview"} loading="lazy"/>)}</details>;
 }
 function RecordRow({title,meta,dateLabel,body,children,mark,thumbnail}: {title:string;meta:string;dateLabel?:string;body:string;children?:React.ReactNode;mark?:BrandMark;thumbnail?:{file:string;url:string;archiveUrl?:string}}) {
   const row = <details className="record-row"><summary className={dateLabel?"dated-summary":undefined}><div className="record-heading">{mark&&!thumbnail&&<LogoMark mark={mark}/>}<div className="record-heading-text"><h2>{title}</h2><p>{meta}</p></div></div>{dateLabel && <span className="record-date">{dateLabel}</span>}<span className="record-plus" aria-hidden="true">+</span></summary><div className="record-detail"><p>{body}</p>{children}</div></details>;

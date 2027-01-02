@@ -186,12 +186,24 @@ def run(browser, base, width, output):
                 assert row.locator("a[href^='https://']").count() >= 1, row.locator("h2").inner_text()
             layout(page)
         elif slug == "resumes":
-            for link in page.locator(".resume-card a[href$='.pdf']").all():
+            for link in page.locator(".resume-card a[href*='.pdf']").all():
                 r = context.request.head(link.get_attribute("href") if link.get_attribute("href").startswith("http") else base.split(PREFIX)[0] + link.get_attribute("href"), timeout=30000)
                 assert r.ok and "application/pdf" in r.headers.get("content-type", "")
             page.get_by_text("Preview résumé", exact=True).first.click()
+            technical = page.locator(".resume-card").first
+            preview = technical.locator("img.pdf-preview")
+            expect(preview).to_be_visible()
+            assert preview.get_attribute("src").startswith(PREFIX + "resumes/")
+            assert preview.evaluate("img => img.decode().then(() => img.naturalWidth > 0)")
+            download = technical.locator("a[download]")
+            assert preview.locator("..").get_attribute("href") == download.get_attribute("href")
+            with page.expect_download() as event:
+                download.click()
+            assert event.value.path().read_bytes().startswith(b"%PDF-")
+            page.get_by_text("Preview résumé", exact=True).last.click()
             expect(page.locator("iframe.pdf-preview")).to_be_visible()
             assert page.locator("iframe.pdf-preview").get_attribute("src").startswith(PREFIX + "resumes/")
+            page.get_by_text("Preview résumé", exact=True).last.click()
             page.get_by_text("Preview résumé", exact=True).first.click()
         # Only visible content is checked; lazy images below the fold may not load yet.
         page.evaluate("document.querySelectorAll('img').forEach(e=>e.loading='eager')")
